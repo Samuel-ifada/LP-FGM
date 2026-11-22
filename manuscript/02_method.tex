@@ -84,17 +84,34 @@ P &= \bigl\{\mathbf{x}\in\Delta \;:\; \mathbf{G}\mathbf{x}\le\mathbf{h}\bigr\},\
 where \(\Delta\) is the composition simplex of the \(N=11\) elements.
 
 The feasible region is thus obtained directly as \(P\) by linear programming, and
-the \(5\)~at.\% grid compositions inside it are enumerated without evaluating the
-infeasible majority of the grid. This is substantially faster than
-generate-and-filter and is not specific to FLARE, as the same construction applies
-to any screening model whose responses are linear in composition. Both approaches
-were benchmarked on the same machine, \textcolor{red}{[CPU model, number of cores,
-RAM, operating system]}, using \textcolor{red}{[Python version; LP solver and version,
-e.g., SciPy/HiGHS]}; wall-clock time was recorded for the complete screen of each
-reference and peak memory as the maximum resident set size of the process, with
-each run repeated \textcolor{red}{[\(n\)]} times. The resulting
-reduced-activation feasible space is the starting point for the property calculations
-and gradient path design that follow.
+the \(5\)~at.\% grid compositions inside it are enumerated without generating or
+evaluating the infeasible majority of the grid. The construction is not specific to
+FLARE and applies to any screening model whose responses are linear in composition.
+
+The LP screen was benchmarked against exhaustive enumeration, the standard FLARE
+workflow in which every grid composition is evaluated with the FLARE package and the
+responses are then filtered against the baselines. The comparison was made on two
+nested subspaces of the eleven-element system, each containing W and the next
+elements of the system in order: a four-element space (\ch{Ti-V-Ta-W}; 1,771
+compositions) and a six-element space (\ch{Ti-V-Ta-Nb-Mo-W}; 53,130 compositions),
+both on the \(5\)~at.\% grid and with the same \(10\times\) references. For
+exhaustive enumeration, the runtime covers reading the compositions and evaluating
+FLARE for every composition at the three decay times; the subsequent filtering takes
+milliseconds and was used only to confirm that both methods retain the same
+compositions. For LP, the runtime covers the complete screen: the pure-element FLARE
+evaluations, the construction of \(\mathbf{G}\mathbf{x}\le\mathbf{h}\), the
+enumeration of the grid points inside \(P\), and the evaluation of their responses.
+Each case was run once on a single node of the Grace cluster at Texas A\&M High
+Performance Research Computing (\textcolor{red}{[CPU model, e.g., 2\(\times\)Intel
+Xeon 6248R]}, 48 cores, \textcolor{red}{[384]}~GB RAM, Linux) with 4, 8, 16, 32,
+and 48 cores, using Python 3.10, SciPy \textcolor{red}{[version]} with the HiGHS
+solver, and joblib for parallel execution. Peak memory was recorded as the largest
+resident set size summed over all processes of a run, and storage as the size on
+disk of the files written by each workflow: the input composition file and the
+response files of every composition for exhaustive enumeration, and the response
+files of the retained compositions for LP. The resulting reduced-activation feasible
+space is the starting point for the property calculations and gradient path design
+that follow.
 
 \subsection{Property Calculations}
 \label{sec:feasible-space-props}

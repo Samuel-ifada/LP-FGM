@@ -25,35 +25,52 @@ is considered. Every composition retained here, and therefore every layer of the
 final gradient, stays within a factor of ten of its reference material for all
 activation responses under the conditions of Table~\ref{tab:ind_variables}.
 
-The LP construction returned exactly the compositions found by brute-force FLARE
-evaluation of the full grid, with every response agreeing to numerical precision,
-at a fraction of the cost (Fig.~\ref{fig:benchmark}). Brute force evaluates all
-\(30{,}045{,}015\) grid compositions, whereas the LP approach evaluates only those
-inside the polytope, reducing the wall-clock time from
-\textcolor{red}{[\,\(t_{\mathrm{BF}}\)\,]} to \textcolor{red}{[\,\(t_{\mathrm{LP}}\)\,]}
-and the peak memory from \textcolor{red}{[\,\(m_{\mathrm{BF}}\)\,]} to
-\textcolor{red}{[\,\(m_{\mathrm{LP}}\)\,]} on \textcolor{red}{[\,\(n\)\,]} CPU cores.
-The brute-force cost grows with the number of grid points, which increases
-combinatorially with the number of elements and the grid resolution, while the LP
-cost grows with the size of the feasible set, so the advantage widens as the design
-space is refined.
+The LP construction returns exactly the compositions that exhaustive enumeration
+finds, at a small fraction of the cost (Fig.~\ref{fig:benchmark}). In both test
+spaces, the two methods retained the same \(11\) compositions under the
+\(10\times\)W reference and the same \(231\) under the \(10\times\)EUROFER97
+reference, compared composition by composition at every core count; the six-element
+space adds no feasible compositions because every composition containing Nb or Mo
+exceeds at least one limit. Exhaustive enumeration required \(496\) and
+\(13{,}062\)~s on four cores for the four- and six-element spaces, and still \(88\)
+and \(1{,}978\)--\(2{,}239\)~s on 32--48 cores, whereas LP completed either space in
+\(33\)--\(48\)~s at every core count. The cost of exhaustive enumeration scales with
+the number of grid points: the six-element space, \(30\) times larger, took \(26\)
+times longer on four cores. The LP runtime increased by only about \(8\)~s, as it is
+set by the pure-element FLARE evaluations and the size of the feasible set rather
+than by the size of the grid. Additional cores shorten exhaustive enumeration, but
+each worker process holds its own copy of the FLARE data, so its peak memory rose to
+\(12.0\)~GB on 48 cores, compared with \(3.6\)~GB for LP. LP gained no speed from
+additional cores, since a single core already completes the screen in under a
+minute. Storage follows the same pattern: exhaustive enumeration wrote \(5.6\) and
+\(176.9\)~MB for the two spaces and LP \(0.50\) and \(0.51\)~MB. For the full
+eleven-element grid, the input composition file of exhaustive enumeration alone
+occupies \(1.6\)~GB, whereas LP writes \(51\)~MB for the \(61{,}303\) retained
+compositions and needs no input file.
 
-\begin{figure}[H]
+Because FLARE is linear in composition, exhaustive enumeration can also be written as
+a single matrix product of the pure-element responses, which removes the cost of
+calling FLARE for each composition. Every grid point must nevertheless still be
+generated, evaluated, and stored, and the number of grid points grows
+combinatorially with the number of elements and the grid resolution, from
+\(3.0\times10^{7}\) at \(5\)~at.\% to about \(8\times10^{9}\) at \(2.5\)~at.\% for
+eleven elements. The LP construction visits only the compositions inside \(P\) and,
+in addition, provides the feasible region itself as a polytope rather than as a list
+of points, so its advantage widens as the design space is refined.
+
+\begin{figure*}[!t]
   \centering
-  % TODO: replace the box with figures/fig_lp_benchmark.pdf once the benchmark is run
-  \fbox{\parbox[c][0.55\linewidth][c]{0.95\linewidth}{\centering\textcolor{red}{%
-  [LP vs.\ brute-force benchmark figure]\\[4pt]
-  (a) wall-clock time and (b) peak memory against the number of grid compositions,\\
-  for grid steps of \(10\), \(5\) and \(2.5\)~at.\%, both references}}}
-  % \includegraphics[width=\linewidth]{figures/fig_lp_benchmark.pdf}
-  \caption{Cost of identifying the activation-feasible compositions by brute-force
-  evaluation (all grid compositions) and by the LP construction (compositions inside
-  the polytope only): (a) wall-clock time and (b) peak memory as functions of the
-  number of grid compositions, for the \(10\times\)W and \(10\times\)EUROFER97
-  references. Both methods return identical feasible sets. Hardware and software are
-  given in Section~\ref{sec:feasible-space}.}
+  \includegraphics[width=\textwidth]{figures/fig_lp_benchmark.pdf}
+  \caption{Cost of identifying the activation-feasible compositions by exhaustive
+  enumeration (FLARE evaluated for every grid composition) and by linear programming
+  (LP), for the four-element (\ch{Ti-V-Ta-W}, 1,771 compositions) and six-element
+  (\ch{Ti-V-Ta-Nb-Mo-W}, 53,130 compositions) spaces on the \(5\)~at.\% grid.
+  (a) Runtime on one node of the Grace cluster with 4 to 48 cores. (b) Storage on disk
+  of the files written by each workflow. Both methods retain identical compositions
+  in every case. Numbers above the bars are the measured values. Hardware and
+  software are given in Section~\ref{sec:feasible-space}.}
   \label{fig:benchmark}
-\end{figure}
+\end{figure*}
 
 
 \subsection{Phase Stability, Thermal Conductivity, and the Design Region}
