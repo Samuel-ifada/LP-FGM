@@ -33,8 +33,8 @@ reference, compared composition by composition at every core count; the six-elem
 space adds no feasible compositions because every composition containing Nb or Mo
 exceeds at least one limit. Exhaustive enumeration required \(496\) and
 \(13{,}062\)~s on four cores for the four- and six-element spaces, and still \(88\)
-and \(1{,}978\)--\(2{,}239\)~s on 32--48 cores, whereas LP completed either space in
-\(33\)--\(48\)~s at every core count. The cost of exhaustive enumeration scales with
+and \(1{,}978\)-\(2{,}239\)~s on 32-48 cores, whereas LP completed either space in
+\(33\)-\(48\)~s at every core count. The cost of exhaustive enumeration scales with
 the number of grid points: the six-element space, \(30\) times larger, took \(26\)
 times longer on four cores. The LP runtime increased by only about \(8\)~s, as it is
 set by the pure-element FLARE evaluations and the size of the feasible set rather
@@ -43,7 +43,7 @@ each worker process holds its own copy of the FLARE data, so its peak memory ros
 \(12.0\)~GB on 48 cores, compared with \(3.6\)~GB for LP. LP gained no speed from
 additional cores, since a single core already completes the screen in under a
 minute. Storage follows the same pattern: exhaustive enumeration wrote \(5.6\) and
-\(176.9\)~MB for the two spaces and LP \(0.50\) and \(0.51\)~MB. For the full
+\(176.9\)~MB for the two spaces and LP \(0.50\) and \(0.51\)MB. For the full
 eleven-element grid, the input composition file of exhaustive enumeration alone
 occupies \(1.6\)~GB, whereas LP writes \(51\)~MB for the \(61{,}303\) retained
 compositions and needs no input file.
@@ -60,7 +60,7 @@ of points, so its advantage widens as the design space is refined.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_lp_benchmark.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig_lp_benchmark.pdf}
   \caption{Cost of identifying the activation-feasible compositions by exhaustive
   enumeration (FLARE evaluated for every grid composition) and by linear programming
   (LP), for the four-element (\ch{Ti-V-Ta-W}, 1,771 compositions) and six-element
@@ -96,7 +96,7 @@ built from feasible layers alone, and it is the design region.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/fig1_subgraphs.pdf}
+  \includegraphics[width=0.7\linewidth]{figures/fig1_subgraphs.pdf}
   \caption{Connected subgraphs of the \(700\) compositions that pass the
   activation, single-phase BCC, and thermal-conductivity screens, projected onto
   the eleven-element composition space, with each element at a vertex. Circled
@@ -124,7 +124,7 @@ structural side of the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/fig2_categories.pdf}
+  \includegraphics[width=0.7\linewidth]{figures/fig2_categories.pdf}
   \caption{Material classes of the \(686\) compositions of the design region
   (Subgraph~1), projected onto the eleven-element composition space: Material~A
   (plasma-facing, maroon), Material~B (structural, blue), Material~AB (both,
@@ -162,10 +162,10 @@ them deterministically.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig3_design_path_map.pdf}
-  \caption{The design path in W--V composition space, with the remaining path
+  \includegraphics[width=0.8\linewidth]{figures/fig3_design_path_map.pdf}
+  \caption{The design path in W-V composition space, with the remaining path
   elements (Ti and Re) as the balance, so that the origin corresponds to pure
-  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is coloured by its material class if
+  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
   it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and grey
   if any screen removes it. The path (black line, one marker per layer) runs from the
   plasma-facing terminal \ch{W90V5Re5} (yellow star) to the structural terminal
@@ -179,18 +179,18 @@ steps (Fig.~\ref{fig:path-profiles}). The linear CTE rises at every step, from
 \(9.36\times10^{-6}\)~K\(^{-1}\) at \(650^{\circ}\)C, in nearly equal increments of
 \(0.19\)--\(0.28\times10^{-6}\)~K\(^{-1}\). The largest step is less than a
 twenty-fifth of the mismatch of about \(8\times10^{-6}\)~K\(^{-1}\) at a direct
-tungsten--steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
-\(3449\) to \(2262\)~K, most steeply (\(150\)--\(160\)~K per step) in the first two
+tungsten-steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
+\(3449\) to \(2262\)~K, most steeply (\(150\)-\(160\)~K per step) in the first two
 tungsten-rich layers, so every layer melts at a temperature at least as high as the
 layers behind it, matching the temperature drop through the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
+  \includegraphics[width=0.9\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
   \caption{Linear CTE at \(600\) and \(650^{\circ}\)C (left axis, vermillion and
   orange) and solidus (right axis, blue) along the design path, from the plasma-facing
   terminal (path index~0) to the structural terminal (path index~16). The CTE never
-  decreases and the solidus never increases from one layer to the next.}
+  decreases, and the solidus never increases from one layer to the next.}
   \label{fig:path-profiles}
 \end{figure}
 
@@ -246,7 +246,7 @@ enters at \(5\)~at.\% in the second step and rises to \(10\)~at.\% near the
 structural end, and rhenium stays at \(5\)~at.\% until the final step. The gradient
 can thus be deposited mainly by varying the W and V feeds, with the Ti and Re
 additions changed only three times. Iron is absent from every layer, so the
-tungsten--iron intermetallics that limit conventional tungsten-to-steel gradients
+tungsten-iron intermetallics that limit conventional tungsten-to-steel gradients
 cannot form anywhere along the wall.
 
 \begin{figure}[H]
@@ -254,8 +254,8 @@ cannot form anywhere along the wall.
   \includegraphics[width=0.9\linewidth]{figures/fig5_composition_profile.pdf}
   \caption{Composition of W, V, Ti, and Re along the design path, from the
   plasma-facing terminal (path index~0) to the structural terminal (path
-  index~16). Each step exchanges \(5\)~at.\% of one element for another: a W--V
-  gradient with Ti added at layers~2 and~15 and Re removed at the final layer.}
+  index~16). Each step exchanges \(5\)~at.\% of one element for another: a W-V
+  gradient with Ti added at layers~2 and~15, and Re removed at the final layer.}
   \label{fig:path-composition}
 \end{figure}
 
