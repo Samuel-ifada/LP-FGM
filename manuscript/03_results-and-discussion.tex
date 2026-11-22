@@ -32,8 +32,8 @@ spaces, the two methods retained the same \(11\) compositions under the
 reference, compared composition by composition at every core count; the six-element
 space adds no feasible compositions because every composition containing Nb or Mo
 exceeds at least one limit. Exhaustive enumeration required \(496\) and
-\(13{,}062\)~s on four cores for the four- and six-element spaces, and still \(88\)
-and \(1{,}978\)--\(2{,}239\)~s on 32--48 cores, whereas LP completed either space in
+\(13{,}062\)~s on four cores for the four- and six-element spaces, and still
+\(88\)--\(98\) and \(1{,}978\)--\(2{,}239\)~s on 32 and 48 cores, whereas LP completed either space in
 \(33\)--\(48\)~s at every core count. The cost of exhaustive enumeration scales with
 the number of grid points: the six-element space, \(30\) times larger, took \(26\)
 times longer on four cores. The LP runtime increased by only about \(8\)~s, as it is
@@ -79,7 +79,7 @@ of points, so its advantage widens as the design space is refined.
 Merging the two activation-feasible sets, in which \(204\) compositions are feasible
 under both references, gives \(61{,}303\) unique compositions. Of these, \(700\)
 (\(1.1\%\)) satisfy the phase-stability and conductivity criteria of
-\Cref{eq:filters}. Phase stability is the decisive filter: \(50{,}365\) compositions
+Section~\ref{sec:joinable}. Phase stability is the decisive filter: \(50{,}365\) compositions
 conduct heat adequately, but only \(706\) remain single-phase BCC at all three
 temperatures. The reduced-activation space is therefore dominated by compositions
 that would form intermetallics in service, and a gradient designed without a phase
@@ -110,7 +110,7 @@ built from feasible layers alone, and it is the design region.
 \subsection{Plasma-Facing and Structural Materials}
 \label{subsec:classification}
 
-Classifying the design region by the two sides of the wall (\Cref{eq:classes})
+Classifying the design region by the two sides of the wall (Section~\ref{sec:joinable})
 gives \(139\) plasma-facing compositions (Material~A), \(169\) structural
 compositions (Material~B), and \(18\) that qualify for both (Material~AB); the
 remaining \(360\) are Intermediate (Fig.~\ref{fig:categories}). The two materials
@@ -132,7 +132,7 @@ structural side of the wall.
   \label{fig:categories}
 \end{figure}
 
-The terminal alloys selected with \Cref{eq:ends} from the \(157\) plasma-facing (A
+The terminal alloys selected from the \(157\) plasma-facing (A
 or AB) and \(187\) structural (B or AB) candidates are \ch{W90V5Re5}, with the
 highest solidus (\(3449\)~K) and a yield strength of \(310\)~MPa at
 \(600^{\circ}\)C, and \ch{W15V75Ti10}, with the highest Pugh ratio (\(3.03\)) and a
@@ -140,25 +140,23 @@ yield strength of \(285\)~MPa at \(650^{\circ}\)C. Neither terminal is a pure
 element: the class definitions alone move both ends of the wall into
 multicomponent alloys. Their linear CTE at \(600^{\circ}\)C, \(5.03\) and
 \(9.28\times10^{-6}\)~K\(^{-1}\), sets the expansion change of
-\(4.2\times10^{-6}\)~K\(^{-1}\) that the gradient must accommodate.
+\(4.25\times10^{-6}\)~K\(^{-1}\) that the gradient must accommodate.
 
 
 \subsection{Gradient Path with Monotonic CTE and Solidus}
 \label{subsec:path}
 
-A gradient that joins the two materials while satisfying every requirement exists,
-and it is as short as any gradient between these terminals can be. Of the \(686\)
+A gradient that joins the two materials while satisfying every requirement exists.
+Of the \(686\)
 compositions of the design region, \(293\) are admissible layers
-(\Cref{eq:admissible}), and of the \(7{,}348\) directed single-exchange steps,
-\(2{,}714\) join two admissible layers and satisfy \Cref{eq:monotone}. Dijkstra's
+(\(Z_{\mathrm{free}}\)), and of the \(7{,}348\) directed single-exchange steps,
+\(2{,}714\) join two admissible layers and satisfy its monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
 \ch{W90V5Re5} to \ch{W15V75Ti10} (Fig.~\ref{fig:path-map}, Table~\ref{tab:path}),
-verified step by step, with \(\mathrm{LOM}=0\). No path between these terminals can
+verified step by step, with every LOI term of \Cref{eq:cost} equal to zero. No path between these terminals can
 be shorter, with or without monotonicity: \(75\)~at.\% W and \(5\)~at.\% Re must be
 removed, \(5\)~at.\% per step. Requiring the CTE and the solidus to be monotonic at
-the same time therefore adds no layers to the wall. Several paths share this
-minimum length; they are equally optimal, and Dijkstra's algorithm returns one of
-them deterministically.
+the same time therefore adds no layers to the wall.
 
 \begin{figure}[H]
   \centering
@@ -199,7 +197,7 @@ logic. The Pugh ratio rises from \(2.00\) to \(3.03\) without a single decrease,
 ductility increases toward the load-bearing side, because every step removes
 tungsten or adds vanadium or titanium. The yield strength exceeds the EUROFER97-level
 limits on every layer, with minima of \(307\)~MPa at \(600^{\circ}\)C and
-\(285\)~MPa at \(650^{\circ}\)C at the two terminals and a maximum of \(824\)~MPa at
+\(285\)~MPa at \(650^{\circ}\)C at the structural terminal and a maximum of \(824\)~MPa at
 \(600^{\circ}\)C for \ch{W55V35Ti5Re5}, where W and V are most mixed, so the graded
 layers are stronger than either material they join. The path passes through the
 classes in order, eleven Material~A layers, two Material~AB layers, and four
@@ -261,8 +259,7 @@ cannot form anywhere along the wall.
 
 Together, these results show that the two materials of the first wall can be joined
 by a single-phase, reduced-activation gradient in which every requirement holds
-layer by layer, and that the two monotonicity requirements cost nothing in the
-number of layers. Two limitations apply. First, the properties are model estimates,
+layer by layer. Two limitations apply. First, the properties are model estimates,
 the yield strength from the Maresca--Curtin model, the Pugh ratio from a rule of
 mixtures, and the solidus and CTE from CALPHAD; they are suited to ranking
 compositions and setting the direction of the gradient, but the values along the

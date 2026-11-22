@@ -4,49 +4,54 @@
 The joint between the plasma-facing and structural materials of the fusion first wall
 is limited by thermal-expansion mismatch and by the formation of brittle W--Fe
 intermetallics. In this work, a compositionally graded alloy was designed to bridge
-the two sides within an eleven-element refractory composition space. Activation
-screening was performed by linear programming on the composition-linear FLARE model,
-CALPHAD calculations were used to restrict the space to single-phase BCC compositions
-of adequate thermal conductivity, and the compositions of the resulting design region
-were classified as plasma-facing or structural materials by solidus, Pugh ratio, and
-EUROFER97-level yield strength. The gradient path between the two terminal alloys was
-planned on the composition graph with the lack-of-monotonicity cost function of Kirk
-et al., with monotonic CTE and solidus imposed as hard constraints. The primary
-conclusions that can be drawn from this work are as follows:
+the two sides within the eleven-element \ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system.
+Activation screening was performed by linear programming on the composition-linear
+FLARE model, CALPHAD calculations restricted the space to single-phase BCC
+compositions of adequate thermal conductivity, the resulting design region was
+classified into plasma-facing and structural materials by solidus, Pugh ratio, and
+EUROFER97-level yield strength, and the gradient path between the two terminal alloys
+was planned on the composition graph with the lack-of-monotonicity cost function of
+Kirk et al., with monotonic CTE and solidus imposed as hard constraints.
 
-\begin{enumerate}
-\item Of the \(61{,}303\) unique activation-feasible compositions, \(700\) are
-single-phase BCC and thermally conductive, and \(686\) of these form one connected
-design region. Phase stability is by far the most restrictive of the property
-criteria.
-\item Imposing monotonicity as hard constraints reduces the cost function to path
-length, so the optimal path is found exactly by Dijkstra's algorithm, with no
-penalty weight to select.
-\item The resulting path joins \ch{W90V5Re5} to \ch{W15V75Ti10} in sixteen single
-\(5\)~at.\% exchanges, the minimum possible for these terminals, so the monotonicity
-constraints are met at no cost in path length.
-\item Along the path, the linear CTE at \(600^{\circ}\)C rises from \(5.03\) to
-\(9.28\times10^{-6}\)~K\(^{-1}\) in increments of at most
-\(0.28\times10^{-6}\)~K\(^{-1}\), the solidus falls from \(3449\) to \(2262\)~K, and
-every layer remains single-phase BCC, reduced in activation, and at least as strong as
-EUROFER97 at \(600\) and \(650^{\circ}\)C. The Pugh ratio, although not constrained,
-also rises at every step, from \(2.00\) to \(3.03\).
-\item Despite being planned in an eleven-element space, the path contains only four
-elements, a W--V gradient with small Ti and Re additions, which simplifies its
-deposition.
-\end{enumerate}
+Because the FLARE responses are linear in composition, every activation limit is a
+linear inequality, and the reduced-activation compositions form a convex polytope
+that linear programming delimits directly. The LP screen identified \(61{,}303\)
+unique compositions of the \(30{,}045{,}015\) on the \(5\)~at.\% grid without
+generating the infeasible remainder. Benchmarked against exhaustive enumeration with
+FLARE, it retained exactly the same compositions while reducing the runtime from up
+to \(13{,}062\)~s to under \(50\)~s, the peak memory from \(12.0\) to \(3.6\)~GB on
+48 cores, and the storage from \(176.9\) to \(0.51\)~MB, and its cost grew only
+slightly as the composition space grew thirtyfold.
 
-The formulation generalizes in both of its parts. The constraint-first screening
-applies to any model whose responses are linear in composition, and the path design
-applies to any graded alloy that must be monotonic in one or more properties. For
-future work in this area, a number of steps could be taken. The CTE, solidus, and
-strength of the terminal alloys and selected intermediate layers should be measured
-to validate the model estimates. The gradient should then be fabricated by additive
-manufacturing and its microstructure characterized along the build. Finally, the
-thermal stresses and thermomechanical response of the graded wall under first-wall
-heat loads should be evaluated.
-% An edge-localized-mode assessment independently validates the design,
-% with the plasma-facing terminal carrying a melting margin of \(+1650\)~K and
-% the margin remaining positive along the gradient precisely through its
-% plasma-facing extent, the structural layers behind it sitting shielded from
-% surface loading.
+Phase stability proved by far the most restrictive of the property criteria: of the
+\(61{,}303\) reduced-activation compositions, only \(700\) are single-phase BCC and
+thermally conductive, and \(686\) of these form one connected design region. Imposing
+monotonicity in CTE and solidus as hard constraints reduced the cost function to path
+length, so that the optimal path was found exactly by Dijkstra's algorithm with no
+penalty weight to select. The resulting path joins \ch{W90V5Re5} to \ch{W15V75Ti10}
+in sixteen single \(5\)~at.\% exchanges, the minimum possible for these terminals, so
+the two monotonicity requirements are met at no cost in path length. Along it, the
+linear CTE at \(600^{\circ}\)C rises from \(5.03\) to \(9.28\times10^{-6}\)~K\(^{-1}\)
+in increments of at most \(0.28\times10^{-6}\)~K\(^{-1}\), the solidus falls from
+\(3449\) to \(2262\)~K, and every layer remains single-phase BCC, reduced in
+activation, and at least as strong as EUROFER97 at \(600\) and \(650^{\circ}\)C. The
+Pugh ratio, although not constrained, also rises at every step, from \(2.00\) to
+\(3.03\). Although planned in an eleven-element space, the path contains only W, V,
+Ti, and Re and no Fe, which simplifies its deposition and keeps tungsten and iron
+from meeting anywhere along the gradient.
+
+Both parts of the formulation extend beyond this application: the constraint-first
+screening applies to any screening model whose responses are linear in composition,
+and the path design applies to any graded alloy that must be monotonic in one or
+more properties. Several directions follow for future work. First, the activation
+responses of the terminal alloys and selected intermediate layers should be verified
+with full inventory calculations, for example with FISPACT-II, to confirm the FLARE
+estimates on which the screen rests. Second, the CTE, solidus, and strength of these
+compositions should be measured, since the present values are model estimates.
+Third, the gradient should be fabricated by additive manufacturing and its
+microstructure characterized along the build, to confirm that it remains a single
+BCC solid solution. Fourth, the thermal stresses and thermomechanical response of
+the graded wall under first-wall heat loads should be evaluated. Finally, because
+the LP cost is governed by the feasible region rather than by the number of grid
+points, the screen can be extended to finer composition grids and to additional
+elements, where exhaustive enumeration becomes impractical.

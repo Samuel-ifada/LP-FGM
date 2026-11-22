@@ -10,21 +10,21 @@ the \emph{FLARE} activation model~\cite{Marquez2026FLARE} together with linear
 programming. \emph{FLARE} is a reduced-order model that estimates the
 neutron-activation response of an alloy, including gas generation, displacement
 damage, decay heat, and contact dose rate, as a composition-weighted sum of
-precomputed elemental contributions, providing a quantitative basis for assessing
-irradiation-induced phenomena across the design space.
+precomputed elemental contributions.
 
 Inventory codes such as FISPACT-II~\cite{sublet2017fispact} compute activation
 responses by solving the coupled transmutation and decay equations for every
 nuclide produced during irradiation and cooling. A single calculation takes from
 seconds to minutes~\cite{rsicc2020fispact}, and a separate calculation is required
-for each composition, so screening the 30,045,015 compositions of the
-\(5\)~at.\% grid in this way would require about 30 million inventory
-calculations. \emph{FLARE} avoids repeating these calculations: the elemental
-responses are computed once, and the responses of any alloy follow as their
-composition-weighted sum~\cite{Marquez2026FLARE}. This linearity also allows each
-screening limit to be written as a linear inequality (\cref{eq:polytope}), so that
-the reduced-activation region is obtained by linear programming rather than by
-evaluating every composition.
+for each composition and each irradiation scenario. The FLARE database covers six
+first-wall spectra, seven flux levels, and nine irradiation times, each with twelve
+decay times~\cite{Marquez2026FLARE}, so reproducing its coverage for a single
+composition would require 378 inventory calculations, and screening the
+30,045,015 compositions of the \(5\)~at.\% grid even under a single scenario would
+require about 30 million. \emph{FLARE} avoids these repeated calculations, because
+its elemental responses are computed once and combined for any
+alloy~\cite{Marquez2026FLARE}: one call of the FLARE package returns all 4,536
+tabulated conditions for a composition in about 1~s on a single core.
 
 The responses are evaluated under the irradiation conditions summarized in
 \Cref{tab:ind_variables}: a two-year irradiation time with decay times of one
@@ -57,23 +57,21 @@ Decay Time                     & 1 second \& 1 month \& 100 years \\
 \end{tabularx}
 \end{table}
 
-The conventional way to apply these baselines is to generate every composition,
-evaluate its responses, and discard those that fall outside the limits. For a
-\(5\)~at.\% grid, this requires testing on the order of \(10^{7}\) compositions one
-by one, which is slow and scales poorly as elements or resolution are added. This
-is avoided here by exploiting the structure of the screening problem itself. The
-FLARE responses are linear in the alloy composition
-\(\mathbf{x}=(x_1,\dots,x_N)\), directly for the atomic-fraction-averaged
-displacement damage and, for the mass-weighted responses, once each criterion is
-multiplied through by the common alloy-mass denominator. When a response varies
-linearly with composition, the boundary at which it crosses a baseline limit is a
-flat surface in composition space, so each limit divides the space into an allowed
-and a disallowed side rather than having to be tested point by point. Each baseline
-limit is therefore a linear inequality in \(\mathbf{x}\), and stacking all of them,
-together with the simplex condition \(\sum_i x_i = 1\) and the bounds
-\(0 \le x_i \le 1\), gives a single linear system
-\(\mathbf{G}\mathbf{x} \le \mathbf{h}\). The compositions satisfying every limit
-are exactly those inside the region enclosed by these surfaces, a convex polytope
+The conventional way to apply these baselines, exhaustive enumeration, is to
+generate every grid composition, evaluate its responses, and discard those that fall
+outside the limits, at a cost that grows with the number of grid points and
+therefore combinatorially with the number of elements and the grid resolution. This
+is avoided here by exploiting the structure of the screening problem. The FLARE
+responses are linear in the alloy composition \(\mathbf{x}=(x_1,\dots,x_N)\),
+directly for the atomic-fraction-averaged displacement damage and, for the
+mass-weighted responses, once each criterion is multiplied through by the common
+alloy-mass denominator. The boundary at which a linear response crosses its baseline
+limit is a flat surface in composition space, so each limit is a linear inequality
+in \(\mathbf{x}\) that divides the space into an allowed and a disallowed side.
+Stacking all of them, together with the bounds \(0 \le x_i \le 1\), gives a single
+linear system \(\mathbf{G}\mathbf{x} \le \mathbf{h}\), and the compositions
+satisfying every limit are exactly those inside the convex
+polytope~\cite{boyd2004convex}
 \begin{equation}
 \begin{aligned}
 P &= \bigl\{\mathbf{x}\in\Delta \;:\; \mathbf{G}\mathbf{x}\le\mathbf{h}\bigr\},\\
@@ -87,10 +85,11 @@ The feasible region is thus obtained directly as \(P\) by linear programming, an
 the \(5\)~at.\% grid compositions inside it are enumerated without generating or
 evaluating the infeasible majority of the grid. The construction is not specific to
 FLARE and applies to any screening model whose responses are linear in composition.
+The resulting reduced-activation feasible space is the starting point for the
+property calculations and gradient path design that follow.
 
-The LP screen was benchmarked against exhaustive enumeration, the standard FLARE
-workflow in which every grid composition is evaluated with the FLARE package and the
-responses are then filtered against the baselines. The comparison was made on two
+The LP screen was benchmarked against exhaustive enumeration with the FLARE package,
+which evaluates FLARE once per composition. The comparison was made on two
 nested subspaces of the eleven-element system, each containing W and the next
 elements of the system in order: a four-element space (\ch{Ti-V-Ta-W}; 1,771
 compositions) and a six-element space (\ch{Ti-V-Ta-Nb-Mo-W}; 53,130 compositions),
@@ -109,9 +108,7 @@ solver, and joblib for parallel execution. Peak memory was recorded as the large
 resident set size summed over all processes of a run, and storage as the size on
 disk of the files written by each workflow: the input composition file and the
 response files of every composition for exhaustive enumeration, and the response
-files of the retained compositions for LP. The resulting reduced-activation feasible
-space is the starting point for the property calculations and gradient path design
-that follow.
+files of the retained compositions for LP.
 
 \subsection{Property Calculations}
 \label{sec:feasible-space-props}
@@ -123,12 +120,13 @@ physically motivated models were used as first-order estimates: the
 Maresca--Curtin model for yield strength, the Pugh ratio for intrinsic ductility,
 and CALPHAD for phase stability, melting behavior, and thermophysical properties.
 
+
 Yield strength was estimated with the Maresca--Curtin (MC) model for body-centered
 cubic random solid solutions~\cite{maresca2020mechanistic}, following the
 methodology previously applied to the screening of refractory
 multi-principal-element alloys~\cite{vela2023data}. The model relates strength to
 the energetics of thermally activated dislocation glide, with the
-temperature-dependent yield strength given by
+temperature-dependent yield strength given by~\cite{maresca2020mechanistic}
 \begin{equation}
 \tau_y(T,\dot{\varepsilon})
 = \tau_{y0}
@@ -136,38 +134,32 @@ temperature-dependent yield strength given by
 -\frac{1}{0.55}
 \left(
 \frac{kT}{\Delta E_b}
-\ln\!\left(\frac{\dot{\varepsilon}_0}{\dot{\varepsilon}}\right)
+\ln\frac{\dot{\varepsilon}_0}{\dot{\varepsilon}}
 \right)^{0.91}
 \right],
 \label{eq:yield_stress}
 \end{equation}
-where \(\tau_{y0}\) is the athermal yield strength, \(\Delta E_b\) is the
-activation barrier for dislocation glide, \(T\) is the absolute temperature,
+where \(\tau_{y0}\) is the zero-temperature yield strength, \(\Delta E_b\) is the
+energy barrier for dislocation glide, \(T\) is the absolute temperature,
 \(\dot{\varepsilon}\) is the applied strain rate, \(\dot{\varepsilon}_0\) is the
 reference strain rate, and \(k\) is Boltzmann's constant. The tensile yield
-strength is obtained through the appropriate Taylor-factor conversion. The physical
-inputs, including atomic volumes, elastic constants (\(C_{11}\), \(C_{12}\), and
+strength \(\sigma_y\) follows from \(\tau_y\) through the Taylor
+factor~\cite{maresca2020mechanistic}. The physical inputs,
+including atomic volumes, elastic constants (\(C_{11}\), \(C_{12}\), and
 \(C_{44}\)), shear moduli, and Poisson ratios, were assembled from literature data
 and combined by the rule of mixtures. Yield strengths were evaluated at \(600\) and
 \(650^{\circ}\mathrm{C}\), the service temperatures considered for the
 plasma-facing and structural sides of the wall, at a strain rate of
-\(10^{-3}\,\mathrm{s}^{-1}\), and are used as design criteria in
-Section~\ref{sec:joinable}.
+\(10^{-3}\,\mathrm{s}^{-1}\).
 
 Intrinsic ductility was assessed with the Pugh ratio \(B/G\), the ratio of bulk to
 shear modulus, in the modern convention in which larger values indicate greater
 ductility~\cite{pugh1954,singh2023ductility}. The elemental Poisson ratios
 \(\nu_i\) were combined by the rule of mixtures, \(\bar{\nu}=\sum_i x_i \nu_i\),
-where \(x_i\) is the atomic fraction of element \(i\). Through the isotropic
-relations \(E=3B(1-2\nu)\) and \(G=E/2(1+\nu)\), the descriptor reduces to
-\begin{equation}
-\frac{B}{G}=\frac{2\,(1+\bar{\nu})}{3\,(1-2\bar{\nu})}.
-\label{eq:pugh}
-\end{equation}
-Larger values of \(B/G\) indicate a greater tendency to deform plastically rather
-than fracture; the threshold used for structural compositions is given in
-Section~\ref{sec:joinable}. As a rule-of-mixtures estimate, this descriptor serves
-for screening only.
+where \(x_i\) is the atomic fraction of element \(i\), and the isotropic elastic
+relations \(E=3B(1-2\nu)\) and \(G=E/[2(1+\nu)]\)~\cite{landau1986elasticity} then
+give \(B/G=2(1+\bar{\nu})/[3(1-2\bar{\nu})]\). As a rule-of-mixtures estimate, this
+descriptor serves for screening only.
 
 Phase stability, melting behavior, and thermophysical properties were obtained with
 the CALPHAD method, in which the Gibbs free energy of every candidate phase is
@@ -175,48 +167,39 @@ described by parametric models assessed from experimental and first-principles
 data and extrapolated to multicomponent
 alloys~\cite{li2023calphad,conway2022thermodynamic}. Calculations were performed
 with Thermo-Calc~\cite{andersson2002thermocalc} through its TC-Python API and the
-TCHEA6 database, which is assessed for
-high-entropy and refractory multi-principal-element systems. Equilibrium phase
-fractions, including the BCC solid solution and competing intermetallic phases such
-as sigma, Laves, mu, and chi, were computed at \(500\), \(600\), and
-\(650^{\circ}\mathrm{C}\). The solidus temperature \(T_s\) was obtained with the
-Liquidus and Solidus Temperature property model, and the thermal conductivity at
-\(25^{\circ}\mathrm{C}\) and the linear coefficient of thermal expansion (CTE)
-\(\alpha\) at \(600\) and \(650^{\circ}\mathrm{C}\) with the Equilibrium with
-Freeze-in Temperature property model.
+TCHEA6 database, which is assessed for high-entropy and refractory
+multi-principal-element systems. Equilibrium phase fractions, including the BCC
+solid solution and competing intermetallic phases such as sigma, Laves, mu, and chi,
+were computed at \(500\), \(600\), and \(650^{\circ}\mathrm{C}\). The solidus
+temperature \(T_s\) was obtained with the Liquidus and Solidus Temperature property
+model, and the thermal conductivity \(\kappa\) at \(25^{\circ}\mathrm{C}\) and the
+linear coefficient of thermal expansion (CTE) \(\alpha\) at \(600\) and
+\(650^{\circ}\mathrm{C}\) with the Equilibrium with Freeze-in Temperature property
+model.
 
 \subsection{Gradient Path Design}
 \label{sec:joinable}
 
 \textbf{Design region.} The activation-feasible compositions were first screened
-for single-phase BCC stability and heat removal, retaining a composition only if
-\begin{equation}
-\begin{aligned}
-f_{\mathrm{BCC}}(T) &\ge 0.98, \qquad T \in \{500,\, 600,\, 650\}~\si{\celsius},\\
-\kappa(\SI{25}{\celsius}) &> \SI{16}{\watt\per\meter\per\kelvin},
-\end{aligned}
-\label{eq:filters}
-\end{equation}
-where \(f_{\mathrm{BCC}}\) is the BCC phase fraction and \(\kappa\) is the thermal
-conductivity. Both criteria apply to every layer of the wall, on either side. A
-single disordered BCC solid solution is required because sigma, mu, Laves, and
-ordered phases are hard intermetallics that embrittle refractory alloys, and
-single-phase stability is the standard first filter in high-throughput refractory
-alloy design~\cite{senkov2015accelerated,senkov2018review,vela2023highthroughput}.
-The three temperatures bracket the service window of the wall: EUROFER97 is limited
-to about \SIrange{350}{550}{\celsius}, advanced structural steels target
+for single-phase BCC stability and heat removal: a composition was retained only if
+its BCC phase fraction is at least \(0.98\) at \(500\), \(600\), and
+\(\SI{650}{\celsius}\) and its thermal conductivity at \(\SI{25}{\celsius}\)
+exceeds \(\SI{16}{\watt\per\meter\per\kelvin}\). Both criteria apply to every layer
+of the wall, on either side. A single disordered BCC solid solution is required
+because sigma, mu, Laves, and ordered phases are hard intermetallics that embrittle
+refractory alloys, and single-phase stability is the standard first filter in
+high-throughput refractory alloy
+design~\cite{senkov2015accelerated,senkov2018review,vela2023highthroughput}. The
+three temperatures bracket the service window of the wall: EUROFER97 is limited to
+about \SIrange{350}{550}{\celsius}, advanced structural steels target
 \SIrange{600}{650}{\celsius}, and the bulk of tungsten armour is best held between
 about \(600\) and \(\SI{650}{\celsius}\), below which embrittlement and above which
 irradiation swelling become
 limiting~\cite{zinkle2000operating,stork2014developing,zinkle2017development}. The
-fraction \(0.98\), rather than unity, is a design choice that tolerates up to
-\(2\)~mol\% of minor phases arising from the numerical tolerance of the equilibrium
-calculation, while excluding any meaningful intermetallic fraction. The
-conductivity criterion ensures that every layer can pass the surface heat flux to
-the coolant without excessive thermal stress, since the thermal-stress figure of
-merit of a wall material, \(M=\sigma_U\,\kappa\,(1-\nu)/(\alpha E)\), where
-\(\sigma_U\) is the ultimate tensile strength and \(E\) the Young's modulus,
-increases in proportion to \(\kappa\)~\cite{zinkle2000operating}. The value of
+fraction \(0.98\), rather than unity, tolerates up to \(2\)~mol\% of minor phases
+arising from the numerical tolerance of the equilibrium calculation, while
+excluding any meaningful intermetallic fraction. The conductivity criterion ensures
+that every layer can pass the surface heat flux to the coolant. The value of
 \(\SI{16}{\watt\per\meter\per\kelvin}\) is a lower bound set at the level of
 austenitic stainless steel~\cite{kim1975thermophysical}, compared with about \(28\)
 for EUROFER97~\cite{tavassoli2004materials} and about
@@ -227,65 +210,47 @@ design~\cite{khatamsaz2023bayesian}.
 
 Following the graph representations of previous CGA design
 work~\cite{multiterminalCGA2024,obrist2026graph}, the surviving compositions were
-organized into a simplex-lattice graph~\cite{nimplex}, in which two compositions
-\(u\) and \(v\) are neighbors when
-\begin{equation}
-\mathbf{x}_v-\mathbf{x}_u = 0.05\,\bigl(\mathbf{e}_b-\mathbf{e}_a\bigr), \qquad a \neq b,
-\label{eq:edge}
-\end{equation}
+organized into a simplex-lattice graph~\cite{nimplex}, in which two compositions are
+neighbors when one is reached from the other by exchanging \(5\)~at.\% of one
+element for another, \(\mathbf{x}_v-\mathbf{x}_u=0.05\,(\mathbf{e}_b-\mathbf{e}_a)\),
 where \(\mathbf{e}_a\) is the unit vector of element \(a\). Each edge thus
-represents one deposited layer, in which \(5\)~at.\% of one element is exchanged
-for another. Because the screens remove compositions unevenly, the graph separates
-into connected subgraphs. The largest subgraph offers the widest contiguous space
-for a gradient and is carried forward as the design
+represents one deposited layer. Because the screens remove compositions unevenly,
+the graph separates into connected subgraphs. The largest subgraph offers the widest
+contiguous space for a gradient and is carried forward as the design
 region~\cite{obrist2026graph}.
 
 \textbf{Material classes and terminal alloys.} The first wall is a two-material
 system: a plasma-facing material, Material~A, faces the plasma, and a structural
-material, Material~B, carries the load, with the graded layers joining them. Each composition of the design region is therefore classified by the
-requirements of the side it could serve. A composition is a plasma-facing
-candidate, Material~A, or a structural candidate, Material~B, when
-\begin{equation}
-\begin{aligned}
-&\text{Material A:} && T_s > \SI{2200}{\celsius}
-  &&\text{and}\quad \sigma_y^{600} \ge \SI{300}{\mega\pascal},\\
-&\text{Material B:} && B/G \ge 2.6
-  &&\text{and}\quad \sigma_y^{650} \ge \SI{250}{\mega\pascal},
-\end{aligned}
-\label{eq:classes}
-\end{equation}
-where \(\sigma_y^{T}\) is the yield strength at \(T\)~\si{\celsius}. Each threshold
-follows from the function of its side. Material~A faces the plasma heat flux and
-transient loads that can melt the surface~\cite{linke2019pfc,Pitts2019}, so a high
-melting point is its primary requirement~\cite{PFMscreeningPRX2024}. The limit
-\(T_s > \SI{2200}{\celsius}\) is a design choice, \(\SI{200}{\celsius}\) stricter
-than the \(\SI{2000}{\celsius}\) used in earlier refractory alloy design for
+material, Material~B, carries the load, with the graded layers joining them. Each
+composition of the design region is therefore classified by the requirements of the
+side it could serve. A composition is a Material~A candidate if its solidus exceeds
+\(\SI{2200}{\celsius}\) and its yield strength at \(\SI{600}{\celsius}\),
+\(\sigma_y^{600}\), is at least \(\SI{300}{\mega\pascal}\), and a Material~B
+candidate if \(B/G \ge 2.6\) and \(\sigma_y^{650} \ge \SI{250}{\mega\pascal}\).
+Each threshold follows from the function of its side. Material~A faces the plasma
+heat flux and transient loads that can melt the surface~\cite{linke2019pfc,Pitts2019},
+so a high melting point is its primary requirement~\cite{PFMscreeningPRX2024}. The
+limit of \(\SI{2200}{\celsius}\) is \(\SI{200}{\celsius}\) stricter than the
+\(\SI{2000}{\celsius}\) used in earlier refractory alloy design for
 \(\SI{1300}{\celsius}\) service~\cite{vela2023highthroughput,khatamsaz2023bayesian},
 which followed the rule that the service temperature should not exceed about
-two-thirds of the absolute melting temperature. By the same rule,
-\(T_s = \SI{2200}{\celsius} = \SI{2473}{\kelvin}\) permits operation up to
-\(\tfrac{2}{3}\times\SI{2473}{\kelvin} \approx \SI{1649}{\kelvin}\)
-(\(\approx\SI{1376}{\celsius}\)), above the temperature at which tungsten
-recrystallizes~\cite{stork2014developing}. The limit also excludes V- and Cr-rich
-compositions, since pure V and Cr melt at about \(\SI{1910}{\celsius}\)~\cite{haynes2016crc},
-so that Material~A is tungsten-rich. Material~B carries the mechanical load and must
-deform plastically rather than fracture. Inverting \Cref{eq:pugh} relates the
-ductility threshold to the Poisson ratio,
-\begin{equation}
-\bar{\nu}=\frac{3\,(B/G)-2}{6\,(B/G)+2}.
-\label{eq:nu}
-\end{equation}
-Pugh's criterion takes \(B/G > 1.75\) (\(\bar{\nu} > 0.26\)) as ductile for pure
-metals~\cite{pugh1954}, and a shear-to-bulk modulus ratio \(G/B\) below
+two-thirds of the absolute melting temperature. By the same rule, a solidus of
+\(\SI{2200}{\celsius}\) (\(\SI{2473}{\kelvin}\)) permits operation up to about
+\(\SI{1649}{\kelvin}\) (\(\approx\SI{1376}{\celsius}\)), above the temperature at
+which tungsten recrystallizes~\cite{stork2014developing}. The limit also excludes V-
+and Cr-rich compositions, since pure V and Cr melt at about
+\(\SI{1910}{\celsius}\)~\cite{haynes2016crc}, so that Material~A is tungsten-rich.
+Material~B carries the mechanical load and must deform plastically rather than
+fracture. Pugh's criterion takes \(B/G > 1.75\) (\(\bar{\nu} > 0.26\)) as ductile for
+pure metals~\cite{pugh1954}, and a shear-to-bulk modulus ratio \(G/B\) below
 \(0.41\)--\(0.43\), that is \(B/G\) above about \(2.3\)--\(2.4\)
 (\(\bar{\nu} \gtrsim 0.31\)--\(0.32\)), separates plastic from brittle behaviour in
 metallic glasses~\cite{lewandowski2005intrinsic}. The limit \(B/G \ge 2.6\)
-(\(\bar{\nu} \ge 0.33\)) is a design choice that adds margin above these anchors,
-because the rule-of-mixtures estimate neglects the electronic and chemical effects
-that make refractory alloys
-brittle~\cite{singh2023ductility,senkov2021generalization}. The strength limits are
-set by EUROFER97, the structural steel the wall would otherwise use: its average
-\(0.2\%\) yield strength is \SIrange{260}{300}{\mega\pascal} at
+(\(\bar{\nu} \ge 0.33\)) adds margin above these anchors, because the
+rule-of-mixtures estimate neglects the electronic and chemical effects that make
+refractory alloys brittle~\cite{singh2023ductility,senkov2021generalization}. The
+strength limits are set by EUROFER97, the structural steel the wall would otherwise
+use: its average \(0.2\%\) yield strength is \SIrange{260}{300}{\mega\pascal} at
 \(\SI{600}{\celsius}\) and \SIrange{190}{230}{\mega\pascal} at
 \(\SI{650}{\celsius}\)~\cite{lucon2007overview,gaganidze2018development}, so every
 candidate is at least as strong as EUROFER97. Material~A is evaluated at
@@ -293,111 +258,80 @@ candidate is at least as strong as EUROFER97. Material~A is evaluated at
 and Material~B at \(\SI{650}{\celsius}\), the target temperature of advanced
 structural alloys~\cite{stork2014developing,zinkle2017development}. Compositions
 satisfying both definitions form Material~AB, and those satisfying neither are
-classified as Intermediate. As in previous CGA design studies, in which the terminal alloys are
-fixed by the application~\cite{kirk2021monotonic,multiterminalCGA2024}, the two
-terminals are chosen by the function of each side of the wall. The plasma-facing
-(PFM) terminal is the highest-solidus composition of Material~A or AB, and the
-structural terminal is the highest-Pugh-ratio composition of Material~B or AB:
-\begin{equation}
-\begin{aligned}
-v_{\mathrm{PFM}} &= \operatorname*{arg\,max}_{v \,\in\, A \cup AB}\; T_s(v),\\
-v_{\mathrm{str}} &= \operatorname*{arg\,max}_{v \,\in\, B \cup AB}\; (B/G)(v).
-\end{aligned}
-\label{eq:ends}
-\end{equation}
+classified as Intermediate. As in previous CGA design studies, in which the terminal
+alloys are fixed by the application~\cite{kirk2021monotonic,multiterminalCGA2024},
+the two terminals are chosen by the function of each side of the wall: the
+plasma-facing (PFM) terminal is the composition of Material~A or AB with the highest
+solidus, and the structural terminal the composition of Material~B or AB with the
+highest Pugh ratio.
 
-\textbf{Constraints.} A gradient path \(\pi=(v_0,v_1,\dots,v_L)\), with
-\(v_0=v_{\mathrm{PFM}}\) and \(v_L=v_{\mathrm{str}}\), is a sequence of neighboring
-compositions, each step corresponding to one deposited layer. Every layer must be a
-design material, at least as strong as EUROFER97 at both service temperatures, and
-a multicomponent alloy. The admissible compositions, analogous to the free space
-\(Z_{\mathrm{free}}\) of Kirk et al.~\cite{kirk2018gradient}, are therefore
-\begin{equation}
-\begin{aligned}
-\mathcal{V} = \bigl\{\, v \in A \cup B \cup AB \;:\;
-  & \sigma_y^{600}(v) \ge \SI{300}{\mega\pascal},\
-    \sigma_y^{650}(v) \ge \SI{250}{\mega\pascal},\\
-  & N_{\mathrm{el}}(v) \ge 3 \,\bigr\},
-\end{aligned}
-\label{eq:admissible}
-\end{equation}
-where \(N_{\mathrm{el}}\) is the number of constituent elements. In addition, two
-monotonicity constraints are imposed on every step \(u \to v\):
-\begin{equation}
-\begin{aligned}
-\alpha_T(v) &\ge \alpha_T(u), \qquad T \in \mathcal{T}=\{600,\, 650\}~\si{\celsius},\\
-T_s(v) &\le T_s(u),
-\end{aligned}
-\label{eq:monotone}
-\end{equation}
-where \(\alpha_T\) is the linear CTE at temperature \(T\).
-A monotonic CTE keeps the thermal-expansion mismatch at every interface in the same
-direction, from the low-expansion plasma-facing alloy to the higher-expansion
-structural alloy, so that no interlayer reverses the strain gradient across the
-wall~\cite{kirk2021monotonic}. A monotonic solidus follows the temperature profile
-of the wall, which falls from the plasma-facing surface toward the coolant, so that
-no layer has a lower melting point than a layer behind it, in the same way that a
-monotonic liquidus prevents the remelting of previously deposited layers during
-graded deposition~\cite{glerum2026ss316tzm}. These constraints are imposed on the
-graph itself: each undirected edge is expanded into its two directed steps, and a
-step is kept only if both compositions belong to \(\mathcal{V}\) and the step
-satisfies \Cref{eq:monotone}.
+\textbf{Path design.} The path design follows the formulation of Kirk
+et al.~\cite{kirk2018gradient,kirk2021monotonic}, in which a gradient path \(\sigma\)
+maps a normalized path index \(s\in[0,1]\) to a composition \(\mathbf{z}\) and must
+lie in the free space \(Z_{\mathrm{free}}\) of acceptable compositions; the path
+index is written here as \(s\), since \(\alpha\) denotes the CTE. On the
+composition graph, a path is a sequence of neighboring compositions
+\((\mathbf{z}_0,\dots,\mathbf{z}_L)\), each step being one deposited layer, from the
+PFM terminal \(\mathbf{z}_{\mathrm{init}}\) to the structural terminal
+\(\mathbf{z}_{\mathrm{goal}}\). Here \(Z_{\mathrm{free}}\) contains the compositions
+of Material~A, B, or AB that are at least as strong as EUROFER97 at both service
+temperatures (\(\sigma_y^{600} \ge \SI{300}{\mega\pascal}\) and
+\(\sigma_y^{650} \ge \SI{250}{\mega\pascal}\)) and contain at least three elements.
+In addition, the CTE at \(600\) and \(\SI{650}{\celsius}\) must never decrease and
+the solidus never increase from one layer to the next. A monotonic CTE keeps the
+thermal-expansion mismatch at every interface in the same direction, from the
+low-expansion plasma-facing alloy to the higher-expansion structural alloy, so that
+no interlayer reverses the strain gradient across the wall~\cite{kirk2021monotonic}.
+A monotonic solidus follows the temperature profile of the wall, which falls from the
+plasma-facing surface toward the coolant, so that no layer has a lower melting point
+than a layer behind it, in the same way that a monotonic liquidus prevents the
+remelting of previously deposited layers during graded
+deposition~\cite{glerum2026ss316tzm}.
 
-\textbf{Cost function.} The path cost follows the lack-of-monotonicity cost function
-of Kirk et al.~\cite{kirk2021monotonic}, as applied by Hanagan
-et al.~\cite{hanagan2025sfe}, in which a monotonicity penalty is combined with a
-path-length term of small weight:
+The path cost is the lack-of-monotonicity cost function of Kirk
+et al.~\cite{kirk2021monotonic}, in the form applied by Hanagan
+et al.~\cite{hanagan2025sfe}, \(c(\sigma)=\mathrm{LOI}_{\sigma}(p)+w\,l\), in which
+the lack of increase (LOI) of a property \(p\) that must increase is the negative part
+of its derivative along the path, integrated over the path, \(l\) is the path length
+in composition space, and \(w\) is a small weight. Applied to the CTE at both
+temperatures, which must increase, and to the solidus, which must decrease and
+therefore enters with a negative sign, the cost becomes
 \begin{equation}
-c(\pi) = \mathrm{LOM}(\pi) + w\,l(\pi), \qquad w \ll 1.
+\begin{aligned}
+c(\sigma)&=\sum_{T\in\{600,\,650\}}\mathrm{LOI}_{\sigma}\bigl(\hat{\alpha}_T\bigr)
++\mathrm{LOI}_{\sigma}\bigl(-\hat{T}_s\bigr)+w\,l,\\
+\mathrm{LOI}_{\sigma}(p)&=\int_{0}^{1}\Bigl(\frac{dp}{ds}\Bigr)^{-}ds,
+\end{aligned}
 \label{eq:cost}
 \end{equation}
-In the original formulation, the penalty for a property that must increase is its
-lack of increase (LOI), the negative part of its derivative along the path
-integrated over the path~\cite{hanagan2025sfe}. On the discrete graph, this becomes a
-sum over steps. Applied here to the CTE at both temperatures, which must increase,
-and to the solidus, which must decrease, the penalty is
-\begin{equation}
-\begin{split}
-\mathrm{LOM}(\pi) = \sum_{k=1}^{L} \Bigl[\,
-  & \sum_{T\in\mathcal{T}} \max\bigl(\alpha_T(v_{k-1})-\alpha_T(v_k),\,0\bigr)\\
-  & + \max\bigl(T_s(v_k)-T_s(v_{k-1}),\,0\bigr) \Bigr],
-\end{split}
-\label{eq:loi}
-\end{equation}
-and the path length in composition space is
-\begin{equation}
-l(\pi)=\sum_{k=1}^{L}\bigl\lVert \mathbf{x}_{v_k}-\mathbf{x}_{v_{k-1}}\bigr\rVert_2 .
-\label{eq:length}
-\end{equation}
-
-\textbf{Problem formulation and solution.} In summary, the gradient path design
-problem is defined as follows:
+where the hat denotes a property scaled to \([0,1]\) by its range over the design
+region, so that the terms are dimensionless and can be summed; on the discrete path,
+the integral becomes a sum over steps. Following Kirk et al.~\cite{kirk2018gradient},
+the design problem is
 \begin{equation}
 \begin{aligned}
-&\text{Find}       && \pi^{*} = \operatorname*{arg\,min}_{\pi}\; c(\pi)\\
-&\text{subject to} && v_k \in \mathcal{V}, \quad k = 0,\dots,L,\\
-&                  && v_0 = v_{\mathrm{PFM}}, \quad v_L = v_{\mathrm{str}},\\
-&                  && \mathbf{x}_{v_k}-\mathbf{x}_{v_{k-1}} = 0.05\,\bigl(\mathbf{e}_b-\mathbf{e}_a\bigr),\\
-&                  && \alpha_T(v_k) \ge \alpha_T(v_{k-1}),\ T\in\mathcal{T},\\
-&                  && T_s(v_k) \le T_s(v_{k-1}), \quad k = 1,\dots,L.
+\sigma^{*}=\operatorname*{arg\,min}_{\sigma}\; & c(\sigma)\\
+\text{subject to}\;\; & \sigma(0)=\mathbf{z}_{\mathrm{init}},\quad
+\sigma(1)=\mathbf{z}_{\mathrm{goal}},\\
+& \sigma(s)\in Z_{\mathrm{free}}\quad \forall\, s\in[0,1],
 \end{aligned}
 \label{eq:problem}
 \end{equation}
-Because the monotonicity constraints are imposed as hard constraints,
-\(\mathrm{LOM}=0\) on every feasible path. Since every step is a single \(5\)~at.\%
-exchange, \(l = 0.05\sqrt{2}\,L\), and the cost reduces to the number of steps. The
-design path is therefore the shortest monotonic path,
-\begin{equation}
-\pi^{*} = \operatorname*{arg\,min}_{\pi}\; L(\pi),
-\label{eq:shortest}
-\end{equation}
-which, as noted by Hanagan et al., also minimizes the number of layers required to
-print the gradient~\cite{hanagan2025sfe}. This problem is solved exactly by
-Dijkstra's algorithm~\cite{dijkstra1959note} with unit step weights on the directed
-graph of admissible monotonic steps. Because every composition property is computed
-once and stored with the graph, the search returns the optimal path exactly rather
-than approximately, in contrast to the sampling-based planners used
-previously~\cite{kirk2018gradient,kirk2021monotonic}, and requires no choice of the
-weight \(w\). Several paths may share the minimum length; these are equally optimal
-under this cost, and the algorithm returns one of them deterministically. The
-returned path is verified step by step against \Cref{eq:admissible,eq:monotone}.
+with every step a single \(5\)~at.\% exchange and, in this work, the monotonicity
+requirements imposed as hard constraints, so that every LOI term in \Cref{eq:cost}
+is zero on a feasible path. Because every step has the same length,
+\(0.05\sqrt{2}\), the cost then reduces to the number of steps \(L\), and the design
+path is the shortest monotonic path, which, as noted by Hanagan et al., also
+minimizes the number of layers required to print the
+gradient~\cite{hanagan2025sfe}. The constraints are imposed on the graph itself:
+each undirected edge is expanded into its two directed steps, and a step is kept
+only if both compositions belong to \(Z_{\mathrm{free}}\) and the CTE does not
+decrease and the solidus does not increase across it. The problem is then solved exactly by
+Dijkstra's algorithm~\cite{dijkstra1959note} with unit step weights. Because every
+composition property is computed once and stored with the graph, the search returns
+the optimal path exactly rather than approximately, in contrast to the
+sampling-based planners used previously~\cite{kirk2018gradient,kirk2021monotonic},
+and requires no choice of the weight \(w\). Several paths may share the minimum
+length; these are equally optimal under this cost, and the algorithm returns one of
+them deterministically. The returned path is verified step by step against all of
+these constraints.
