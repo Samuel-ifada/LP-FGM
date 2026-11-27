@@ -84,9 +84,9 @@ individual elements have long been used to define low-activation
 materials~\cite{zucchetti1991impurity,cheng1998concentration}, and the FLARE model
 extends this idea by expressing the activation response of any alloy as a
 composition-weighted sum of precomputed elemental
-responses~\cite{Marquez2026FLARE}. Because these responses are linear in
-composition, every activation limit is a linear inequality, and the compositions
-satisfying all of them form a convex polytope. Linear programming (LP) itself is well
+responses~\cite{Marquez2026FLARE}. Because each response is such a weighted sum,
+every activation limit can be written as a linear inequality in composition, and
+the compositions satisfying all of them form a convex polytope. Linear programming (LP) itself is well
 established in materials science, most notably in computational thermodynamics,
 where Gibbs-energy minimization~\cite{whitedantzig1958equilibrium} and grand-canonical
 LP phase-diagram construction~\cite{akbarzadeh2007gclp}, recently applied to
@@ -129,9 +129,12 @@ and strength constraints.
 In this work, a CGA for the fusion first wall is designed in the eleven-element
 refractory system \ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr}. Activation screening by
 linear programming, referenced to tungsten and EUROFER97, defines the feasible
-composition space. CALPHAD calculations reduce this space to a connected,
-single-phase BCC design region, whose compositions are classified as plasma-facing
-or structural materials by solidus, Pugh ratio, and EUROFER97-level yield strength.
+composition space and, benchmarked against exhaustive enumeration, returns the same
+compositions at a fraction of the runtime, memory, and storage. CALPHAD calculations
+of phase stability and thermal conductivity, followed by a composition graph,
+reduce this space to a connected, single-phase BCC design region, whose
+compositions are classified as plasma-facing or structural materials by solidus,
+Pugh ratio, and EUROFER97-level yield strength.
 The gradient path between the two terminal alloys is then planned on the
 composition graph with the cost function of Kirk et al.~\cite{kirk2021monotonic},
 with monotonicity in both CTE and solidus imposed as hard constraints. Under these

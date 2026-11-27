@@ -61,52 +61,69 @@ The conventional way to apply these baselines, exhaustive enumeration, is to
 generate every grid composition, evaluate its responses, and discard those that fall
 outside the limits, at a cost that grows with the number of grid points and
 therefore combinatorially with the number of elements and the grid resolution. This
-is avoided here by exploiting the structure of the screening problem. The FLARE
-responses are linear in the alloy composition \(\mathbf{x}=(x_1,\dots,x_N)\),
-directly for the atomic-fraction-averaged displacement damage and, for the
-mass-weighted responses, once each criterion is multiplied through by the common
-alloy-mass denominator. The boundary at which a linear response crosses its baseline
-limit is a flat surface in composition space, so each limit is a linear inequality
-in \(\mathbf{x}\) that divides the space into an allowed and a disallowed side.
-Stacking all of them, together with the bounds \(0 \le x_i \le 1\), gives a single
-linear system \(\mathbf{G}\mathbf{x} \le \mathbf{h}\), and the compositions
-satisfying every limit are exactly those inside the convex
-polytope~\cite{boyd2004convex}
+is avoided here by exploiting the structure of the screening problem. For an alloy
+with atomic fractions \(\mathbf{x}=(x_1,\dots,x_N)\), \(N=11\), FLARE weights the gas
+production, decay heat, and contact dose rate of the pure elements by their mass
+fractions \(w_i=M_i x_i/\sum_j M_j x_j\), where \(M_i\) is the atomic mass, and the
+displacement damage by their atomic fractions~\cite{Marquez2026FLARE}. With
+\(A_{ri}\) the response \(r\) of pure element \(i\) and \(b_r\) that of the
+reference, the criterion \(\sum_i w_i A_{ri}\le\phi\,b_r\) becomes linear in
+\(\mathbf{x}\) once it is multiplied through by the alloy mass
+\(\sum_j M_j x_j>0\), and the displacement-damage criterion is linear as it stands:
 \begin{equation}
-\begin{aligned}
-P &= \bigl\{\mathbf{x}\in\Delta \;:\; \mathbf{G}\mathbf{x}\le\mathbf{h}\bigr\},\\
-\Delta &= \Bigl\{\mathbf{x}\in\mathbb{R}^{N} \;:\; \textstyle\sum_{i} x_i = 1,\ x_i \ge 0\Bigr\},
-\end{aligned}
+\sum_{i=1}^{N} M_i\,\bigl(A_{ri}-\phi\,b_r\bigr)\,x_i\le 0,
+\qquad
+\sum_{i=1}^{N} A_{\mathrm{DPA},i}\,x_i\le\phi\,b_{\mathrm{DPA}}.
+\label{eq:rows}
+\end{equation}
+The boundary of each criterion is therefore a flat surface in composition space
+that divides it into an allowed and a disallowed side. Stacking the criteria of
+\Cref{eq:rows}, together with the bounds \(0 \le x_i \le 1\), gives a single linear
+system \(\mathbf{G}\mathbf{x} \le \mathbf{h}\), and the compositions satisfying
+every limit are exactly those inside the convex polytope~\cite{boyd2004convex}
+\begin{equation}
+P=\Bigl\{\mathbf{x}\in\mathbb{R}^{11}\ \Big|\ x_i\ge 0,\ \ \sum_{i=1}^{11}x_i=1,\ \ \mathbf{G}\mathbf{x}\le\mathbf{h}\Bigr\},
 \label{eq:polytope}
 \end{equation}
-where \(\Delta\) is the composition simplex of the \(N=11\) elements.
+in which the first two conditions restrict \(\mathbf{x}\) to valid compositions of the
+eleven elements.
 
-The feasible region is thus obtained directly as \(P\) by linear programming, and
-the \(5\)~at.\% grid compositions inside it are enumerated without generating or
-evaluating the infeasible majority of the grid. The construction is not specific to
+The \(5\)~at.\% grid compositions inside \(P\) are then enumerated one element at a
+time. With the amounts of the elements already placed fixed, two linear programs,
+solved with HiGHS, give the smallest and largest amount of the next element for
+which a feasible composition still exists, and only the grid values between these
+bounds are explored. Every grid composition inside \(P\) is thus found without
+generating or evaluating the infeasible majority of the grid. The construction is not specific to
 FLARE and applies to any screening model whose responses are linear in composition.
 The resulting reduced-activation feasible space is the starting point for the
 property calculations and gradient path design that follow.
 
-The LP screen was benchmarked against exhaustive enumeration with the FLARE package,
-which evaluates FLARE once per composition. The comparison was made on two
-nested subspaces of the eleven-element system, each containing W and the next
-elements of the system in order: a four-element space (\ch{Ti-V-Ta-W}; 1,771
-compositions) and a six-element space (\ch{Ti-V-Ta-Nb-Mo-W}; 53,130 compositions),
-both on the \(5\)~at.\% grid and with the same \(10\times\) references. For
-exhaustive enumeration, the runtime covers reading the compositions and evaluating
-FLARE for every composition at the three decay times; the subsequent filtering takes
-milliseconds and was used only to confirm that both methods retain the same
-compositions. For LP, the runtime covers the complete screen: the pure-element FLARE
-evaluations, the construction of \(\mathbf{G}\mathbf{x}\le\mathbf{h}\), the
-enumeration of the grid points inside \(P\), and the evaluation of their responses.
-Each case was run once on a single node of the Grace cluster at Texas A\&M High
-Performance Research Computing (\textcolor{red}{[CPU model, e.g., 2\(\times\)Intel
-Xeon 6248R]}, 48 cores, \textcolor{red}{[384]}~GB RAM, Linux) with 4, 8, 16, 32,
-and 48 cores, using Python 3.10, SciPy \textcolor{red}{[version]} with the HiGHS
-solver, and joblib for parallel execution. Peak memory was recorded as the largest
-resident set size summed over all processes of a run, and storage as the size on
-disk of the files written by each workflow: the input composition file and the
+The LP screen was benchmarked against exhaustive enumeration, performed with the
+FLARE script used in this work, which evaluates FLARE once per composition in
+parallel, extracts the responses at the three decay times, and writes them to file.
+The comparison was made on two nested subspaces of the eleven-element system, each
+containing W and the next elements of the system in order: a four-element space
+(\ch{Ti-V-Ta-W}; 1,771 compositions) and a six-element space
+(\ch{Ti-V-Ta-Nb-Mo-W}; 53,130 compositions), both on the \(5\)~at.\% grid and with
+the same \(10\times\) references. Each script was timed as a whole, from its first
+line to the last file written, so that the runtimes include start-up and file
+output. The LP script reads only the elements of the space, evaluates FLARE for the
+pure elements, constructs \(\mathbf{G}\mathbf{x}\le\mathbf{h}\), enumerates the grid
+points inside \(P\), and writes their responses to file; the polytope vertices, used
+only for Fig.~\ref{fig:polytope}, are not computed. All runs used single nodes of the
+Grace cluster at Texas A\&M High Performance Research Computing
+(2\(\times\)Intel Xeon Gold 6248R, 3.0~GHz, 48 cores, 384~GB RAM, Linux) with 4, 8,
+16, 32, and 48 cores, Python 3.10, SciPy 1.15.2 with the HiGHS solver, and joblib for
+parallel execution. The four-element exhaustive enumeration and all LP runs were
+executed one after another on one dedicated node; each LP case was run three times
+after a warm-up run and is reported as the median. The six-element exhaustive
+enumeration, which takes from 26~min to 3.8~h per run, was run as separate jobs. In
+a separate set of runs applying the \(10\times\) filter to the responses of
+exhaustive enumeration, the compositions retained by the two methods were compared
+one by one, and peak memory was recorded as the largest resident set size summed
+over all processes of a run. Storage, which does not depend
+on the machine, was measured as the size on disk of the files each workflow writes,
+in the formats of the scripts used in this work: the input composition file and the
 response files of every composition for exhaustive enumeration, and the response
 files of the retained compositions for LP.
 
@@ -267,13 +284,13 @@ highest Pugh ratio.
 
 \textbf{Path design.} The path design follows the formulation of Kirk
 et al.~\cite{kirk2018gradient,kirk2021monotonic}, in which a gradient path \(\sigma\)
-maps a normalized path index \(s\in[0,1]\) to a composition \(\mathbf{z}\) and must
-lie in the free space \(Z_{\mathrm{free}}\) of acceptable compositions; the path
-index is written here as \(s\), since \(\alpha\) denotes the CTE. On the
-composition graph, a path is a sequence of neighboring compositions
-\((\mathbf{z}_0,\dots,\mathbf{z}_L)\), each step being one deposited layer, from the
-PFM terminal \(\mathbf{z}_{\mathrm{init}}\) to the structural terminal
-\(\mathbf{z}_{\mathrm{goal}}\). Here \(Z_{\mathrm{free}}\) contains the compositions
+maps a normalized path index in \([0,1]\) to a composition \(z\) and must lie in the
+free space \(Z_{\mathrm{free}}\) of acceptable compositions. Kirk et al.\ denote the
+path index by \(\alpha\); it is written here as \(s\), since \(\alpha\) denotes the
+CTE. On the composition graph, a path is a sequence of neighboring compositions
+\((z_0,\dots,z_L)\), each step being one deposited layer, from the PFM terminal
+\(z_{\mathrm{init}}\) to the structural terminal \(z_{\mathrm{goal}}\). Here
+\(Z_{\mathrm{free}}\) contains the compositions
 of Material~A, B, or AB that are at least as strong as EUROFER97 at both service
 temperatures (\(\sigma_y^{600} \ge \SI{300}{\mega\pascal}\) and
 \(\sigma_y^{650} \ge \SI{250}{\mega\pascal}\)) and contain at least three elements.
@@ -289,37 +306,40 @@ remelting of previously deposited layers during graded
 deposition~\cite{glerum2026ss316tzm}.
 
 The path cost is the lack-of-monotonicity cost function of Kirk
-et al.~\cite{kirk2021monotonic}, in the form applied by Hanagan
-et al.~\cite{hanagan2025sfe}, \(c(\sigma)=\mathrm{LOI}_{\sigma}(p)+w\,l\), in which
-the lack of increase (LOI) of a property \(p\) that must increase is the negative part
-of its derivative along the path, integrated over the path, \(l\) is the path length
-in composition space, and \(w\) is a small weight. Applied to the CTE at both
-temperatures, which must increase, and to the solidus, which must decrease and
-therefore enters with a negative sign, the cost becomes
+et al.~\cite{kirk2021monotonic}, also applied by Hanagan
+et al.~\cite{hanagan2025sfe}, in which a property \(p\) that must increase is
+penalized by its lack of increase (LOI), the negative part of its derivative
+integrated along the path, a property that must decrease by its lack of decrease
+(LOD), the positive part, and the path length \(l\) in composition space enters with
+a small weight \(w\). Kirk et al.\ formulated the cost for a single property and
+proposed its extension to several properties as future work; here the terms of the
+CTE at both temperatures, which must increase, and of the solidus, which must
+decrease, are summed:
 \begin{equation}
 \begin{aligned}
 c(\sigma)&=\sum_{T\in\{600,\,650\}}\mathrm{LOI}_{\sigma}\bigl(\hat{\alpha}_T\bigr)
-+\mathrm{LOI}_{\sigma}\bigl(-\hat{T}_s\bigr)+w\,l,\\
-\mathrm{LOI}_{\sigma}(p)&=\int_{0}^{1}\Bigl(\frac{dp}{ds}\Bigr)^{-}ds,
++\mathrm{LOD}_{\sigma}\bigl(\hat{T}_s\bigr)+w\,l,\\
+\mathrm{LOI}_{\sigma}(p)&=\int_{0}^{1}\Bigl(\frac{dp}{ds}\Bigr)^{-}ds,\qquad
+\mathrm{LOD}_{\sigma}(p)=\int_{0}^{1}\Bigl(\frac{dp}{ds}\Bigr)^{+}ds,
 \end{aligned}
 \label{eq:cost}
 \end{equation}
-where the hat denotes a property scaled to \([0,1]\) by its range over the design
-region, so that the terms are dimensionless and can be summed; on the discrete path,
-the integral becomes a sum over steps. Following Kirk et al.~\cite{kirk2018gradient},
-the design problem is
+where \((\cdot)^{-}=\max\{-(\cdot),0\}\), \((\cdot)^{+}=\max\{(\cdot),0\}\), and the
+hat denotes a property scaled to \([0,1]\) by its range over the design region, so
+that the terms are dimensionless and can be summed; on the discrete path, the
+integrals become sums over steps. The design problem is that of Kirk
+et al.~\cite{kirk2018gradient,kirk2021monotonic}:
 \begin{equation}
 \begin{aligned}
-\sigma^{*}=\operatorname*{arg\,min}_{\sigma}\; & c(\sigma)\\
-\text{subject to}\;\; & \sigma(0)=\mathbf{z}_{\mathrm{init}},\quad
-\sigma(1)=\mathbf{z}_{\mathrm{goal}},\\
-& \sigma(s)\in Z_{\mathrm{free}}\quad \forall\, s\in[0,1],
+\text{Find}\quad & \sigma_{\mathrm{best}}=\operatorname*{arg\,min}_{\sigma}\; c(\sigma)\\
+\text{subject to}\quad & \sigma(s)\in Z_{\mathrm{free}}\quad \forall\, s\in[0,1],\\
+& \sigma(0)=z_{\mathrm{init}},\quad \sigma(1)=z_{\mathrm{goal}},
 \end{aligned}
 \label{eq:problem}
 \end{equation}
 with every step a single \(5\)~at.\% exchange and, in this work, the monotonicity
-requirements imposed as hard constraints, so that every LOI term in \Cref{eq:cost}
-is zero on a feasible path. Because every step has the same length,
+requirements imposed as hard constraints, so that every LOI and LOD term in
+\Cref{eq:cost} is zero on a feasible path. Because every step has the same length,
 \(0.05\sqrt{2}\), the cost then reduces to the number of steps \(L\), and the design
 path is the shortest monotonic path, which, as noted by Hanagan et al., also
 minimizes the number of layers required to print the

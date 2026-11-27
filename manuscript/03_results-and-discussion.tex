@@ -31,18 +31,19 @@ spaces, the two methods retained the same \(11\) compositions under the
 \(10\times\)W reference and the same \(231\) under the \(10\times\)EUROFER97
 reference, compared composition by composition at every core count; the six-element
 space adds no feasible compositions because every composition containing Nb or Mo
-exceeds at least one limit. Exhaustive enumeration required \(496\) and
-\(13{,}062\)~s on four cores for the four- and six-element spaces, and still
-\(88\)--\(98\) and \(1{,}978\)--\(2{,}239\)~s on 32 and 48 cores, whereas LP completed either space in
-\(33\)--\(48\)~s at every core count. The cost of exhaustive enumeration scales with
-the number of grid points: the six-element space, \(30\) times larger, took \(26\)
-times longer on four cores. The LP runtime increased by only about \(8\)~s, as it is
-set by the pure-element FLARE evaluations and the size of the feasible set rather
-than by the size of the grid. Additional cores shorten exhaustive enumeration, but
-each worker process holds its own copy of the FLARE data, so its peak memory rose to
-\(12.0\)~GB on 48 cores, compared with \(3.6\)~GB for LP. LP gained no speed from
-additional cores, since a single core already completes the screen in under a
-minute. Storage follows the same pattern: exhaustive enumeration wrote \(5.6\) and
+exceeds at least one limit. Exhaustive enumeration required \(384\) and
+\(13{,}682\)~s on four cores for the four- and six-element spaces, and still
+\(73\)--\(80\) and \(1{,}573\)--\(2{,}252\)~s on 48 and 32 cores, whereas LP completed
+either space in \(25\)--\(47\)~s at every core count. The cost of exhaustive
+enumeration scales with the number of grid points: the six-element space, \(30\)
+times larger, took \(36\) times longer on four cores. The LP runtime increased by
+only about \(8\)~s, as it is set by the pure-element FLARE evaluations and the size of
+the feasible set rather than by the size of the grid. Additional cores shorten
+exhaustive enumeration, but each worker process holds its own copy of the FLARE data,
+so its peak memory rose to \(12.0\)~GB on 48 cores, compared with \(3.6\)~GB for LP.
+LP gained no speed from additional cores, and its runtime rose slightly, from \(25\)
+to \(39\)~s for the four-element space, because each additional worker process must
+start before the short enumeration it shares. Storage follows the same pattern: exhaustive enumeration wrote \(5.6\) and
 \(176.9\)~MB for the two spaces and LP \(0.50\) and \(0.51\)~MB. For the full
 eleven-element grid, the input composition file of exhaustive enumeration alone
 occupies \(1.6\)~GB, whereas LP writes \(51\)~MB for the \(61{,}303\) retained
@@ -65,9 +66,9 @@ of points, so its advantage widens as the design space is refined.
   enumeration (FLARE evaluated for every grid composition) and by linear programming
   (LP), for the four-element (\ch{Ti-V-Ta-W}, 1,771 compositions) and six-element
   (\ch{Ti-V-Ta-Nb-Mo-W}, 53,130 compositions) spaces on the \(5\)~at.\% grid.
-  (a) Runtime on one node of the Grace cluster with 4 to 48 cores. (b) Storage on disk
-  of the files written by each workflow. Both methods retain identical compositions
-  in every case. Numbers above the bars are the measured values. Hardware and
+  (a) Runtime of each complete script on one node of the Grace cluster with 4 to 48
+  cores. (b) Storage on disk of the files written by each workflow. Both methods
+  retain identical compositions. Numbers above the bars are the measured values. Hardware and
   software are given in Section~\ref{sec:feasible-space}.}
   \label{fig:benchmark}
 \end{figure*}
@@ -153,7 +154,7 @@ compositions of the design region, \(293\) are admissible layers
 \(2{,}714\) join two admissible layers and satisfy its monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
 \ch{W90V5Re5} to \ch{W15V75Ti10} (Fig.~\ref{fig:path-map}, Table~\ref{tab:path}),
-verified step by step, with every LOI term of \Cref{eq:cost} equal to zero. No path between these terminals can
+verified step by step, with every LOI and LOD term of \Cref{eq:cost} equal to zero. No path between these terminals can
 be shorter, with or without monotonicity: \(75\)~at.\% W and \(5\)~at.\% Re must be
 removed, \(5\)~at.\% per step. Requiring the CTE and the solidus to be monotonic at
 the same time therefore adds no layers to the wall.
@@ -175,7 +176,7 @@ The path divides the expansion change of the wall into sixteen small, same-signe
 steps (Fig.~\ref{fig:path-profiles}). The linear CTE rises at every step, from
 \(5.03\) to \(9.28\times10^{-6}\)~K\(^{-1}\) at \(600^{\circ}\)C and from \(5.06\) to
 \(9.36\times10^{-6}\)~K\(^{-1}\) at \(650^{\circ}\)C, in nearly equal increments of
-\(0.19\)--\(0.28\times10^{-6}\)~K\(^{-1}\). The largest step is less than a
+\(0.18\)--\(0.28\times10^{-6}\)~K\(^{-1}\). The largest step is less than a
 twenty-fifth of the mismatch of about \(8\times10^{-6}\)~K\(^{-1}\) at a direct
 tungsten--steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
 \(3449\) to \(2262\)~K, most steeply (\(150\)--\(160\)~K per step) in the first two
