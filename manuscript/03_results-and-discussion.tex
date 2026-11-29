@@ -103,11 +103,13 @@ in the manner of Obrist et al.~\cite{obrist2026graph}, show that the two islands
 chemically unlike the design region. Subgraph~2 consists of Fe-based alloys with
 \(80\)--\(100\)~at.\% Fe and at most \(20\)~at.\% V or \(15\)~at.\% Cr, and Subgraph~3
 of near-equiatomic Ti--Fe alloys with \(40\)--\(50\)~at.\% Ti, \(35\)--\(50\)~at.\% Fe,
-and up to \(15\)~at.\% Zr or \(10\)~at.\% Cr. Subgraph~1, by contrast, is a V-rich
-refractory region: V is present in \(98\%\) of its compositions and is most common at
-\(60\)--\(65\)~at.\%, whereas W, Cr, and Ti each range up to \(75\)--\(100\)~at.\%.
-Re and Fe never exceed \(15\)~at.\% in Subgraph~1, and \(87\%\) of its compositions
-contain no Fe at all.
+and up to \(15\)~at.\% Zr or \(10\)~at.\% Cr. Neither island contains W, so neither
+could provide the tungsten-rich plasma-facing side of the wall. Subgraph~1, by
+contrast, spans both sides. It is a V-rich refractory region, with V present in
+\(98\%\) of its compositions and most common at \(60\)--\(65\)~at.\%, and it extends
+to the W-rich corner: W, Cr, and Ti each range up to \(75\)--\(100\)~at.\%. Re and
+Fe never exceed \(15\)~at.\% in Subgraph~1, and \(87\%\) of its compositions contain
+no Fe at all.
 
 \begin{figure*}[!t]
   \centering
@@ -146,7 +148,7 @@ structural side of the wall.
   \caption{Material classes of the \(686\) compositions of the design region
   (Subgraph~1), projected onto the eleven-element composition space: Material~A
   (plasma-facing, maroon), Material~B (structural, blue), Material~AB (both,
-  purple), and Intermediate (neither, grey).}
+  purple), and Intermediate (neither, gray).}
   \label{fig:categories}
 \end{figure}
 
@@ -168,7 +170,7 @@ A gradient that joins the two materials while satisfying every requirement exist
 Of the \(686\)
 compositions of the design region, \(293\) are admissible layers
 (\(Z_{\mathrm{free}}\)), and of the \(7{,}348\) directed single-exchange steps,
-\(2{,}714\) join two admissible layers and satisfy its monotonicity constraints. Dijkstra's
+\(2{,}714\) join two admissible layers and satisfy the monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
 \ch{W90V5Re5} to \ch{W15V75Ti10} (Figs.~\ref{fig:path-map} and~\ref{fig:path-composition}),
 verified step by step, with every LOI and LOD term of \Cref{eq:cost} equal to zero. No path between these terminals can
@@ -181,8 +183,8 @@ the same time therefore adds no layers to the wall.
   \includegraphics[width=\linewidth]{figures/fig3_design_path_map.pdf}
   \caption{The design path in W--V composition space, with the remaining path
   elements (Ti and Re) as the balance, so that the origin corresponds to pure
-  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is coloured by its material class if
-  it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and grey
+  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
+  it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and gray
   if any screen removes it. The path (black line, one marker per layer) runs from the
   plasma-facing terminal \ch{W90V5Re5} (yellow star) to the structural terminal
   \ch{W15V75Ti10} (cyan star).}
@@ -203,7 +205,7 @@ layers behind it, matching the temperature drop through the wall.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
-  \caption{Linear CTE at \(600\) and \(650^{\circ}\)C (left axis, vermillion and
+  \caption{Linear CTE at \(600\) and \(650^{\circ}\)C (left axis, vermilion and
   orange) and solidus (right axis, blue) along the design path, from the plasma-facing
   terminal (path index~0) to the structural terminal (path index~16). The CTE never
   decreases and the solidus never increases from one layer to the next.}
