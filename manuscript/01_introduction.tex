@@ -36,10 +36,10 @@ particularly attractive. A compositionally graded alloy (CGA), a subset of FGMs 
 which the alloy composition varies gradually from one terminal alloy to another,
 spreads the expansion mismatch over a graded region rather than a single boundary,
 and graded interlayers have been shown to reduce the stresses in W--EUROFER
-first-wall components~\cite{fgmWEurofer2015,heuer2018eurofer}. Such gradients are
-now realizable, as additive manufacturing (AM) processes such as
-directed energy deposition and laser powder bed fusion can vary the composition
-layer by layer~\cite{karim2024wire,lee2024lpbf}.
+first-wall components~\cite{fgmWEurofer2015,heuer2018eurofer}. Such gradients can
+now be produced by additive manufacturing, as directed energy deposition and laser
+powder bed fusion can vary the composition layer by
+layer~\cite{karim2024wire,lee2024lpbf}.
 
 Grading alone, however, does not avoid the intermetallics, since iron and tungsten
 still meet across the gradient. One remedy is to keep the transition a single
@@ -53,9 +53,9 @@ conductivity~\cite{smith1995vanadium,muroga2002vanadium,kurtz2004vanadium}, and
 graded transitions from V-4Cr-4Ti have recently been deposited by directed energy
 deposition~\cite{ebeperi2025ded}. Like tungsten, vanadium is BCC, so a W-to-V
 gradient can in principle remain a single BCC solid solution throughout. Existing
-realizations, however, rely on a few interlayers selected by hand, one composition
-at a time~\cite{fgmWsteelInterlayerBCC2023}, an approach that is limited because the
-constraints interact across a composition space too large to inspect.
+realizations, however, rely on a few interlayers selected by
+hand~\cite{fgmWsteelInterlayerBCC2023}, which cannot account for constraints that
+interact across a composition space too large to inspect.
 
 The constraints are also numerous. The plasma-facing side requires high-temperature
 capability and the structural side requires ductility, while reduced activation, a
@@ -75,11 +75,11 @@ In a recent search for reduced-activation multi-principal-element alloys, howeve
 activation entered only as a restriction to low-activation elements, followed by
 exhaustive enumeration of the resulting composition space~\cite{harada2025rampea}.
 
-Neutron-induced activation is especially consequential among the criteria, since
-transmutation governs decay heat, dose rates, maintenance, and waste
+Neutron-induced activation is especially consequential, since transmutation
+governs decay heat, dose rates, maintenance, and waste
 burden~\cite{RAFMreview2017,gilbert2017waste}. Inventory codes such as FISPACT-II
-compute these responses accurately~\cite{sublet2017fispact}, but at a cost that is
-prohibitive for millions of candidate compositions. Concentration limits for
+compute these responses accurately~\cite{sublet2017fispact}, but at a cost
+prohibitive for millions of compositions. Concentration limits for
 individual elements have long been used to define low-activation
 materials~\cite{zucchetti1991impurity,cheng1998concentration}, and the FLARE model
 extends this idea by expressing the activation response of any alloy as a
@@ -117,7 +117,7 @@ recently, the composition space has been represented as a graph of feasible
 compositions, enabling the design of multi-terminal graded
 structures~\cite{multiterminalCGA2024} and the identification of connected feasible
 regions for CGA design~\cite{obrist2026graph}. These methods, however, have treated
-monotonicity in a single property at a time. The first wall requires two at once:
+monotonicity in one property at a time. The first wall requires two at once:
 a coefficient of thermal expansion (CTE) that never decreases, so that the
 expansion mismatch at every interface acts in the same direction, and a solidus
 that never increases, so that no layer melts at a lower temperature than a layer
@@ -142,13 +142,11 @@ by Dijkstra's algorithm, with no penalty weight to tune. Unlike previous work, t
 approach imposes monotonicity in two properties at once while every layer remains
 reduced-activation, single-phase, and at least as strong as EUROFER97.
 
-The remainder of this paper is organized as follows. First, the activation
-screening, property calculations, and gradient path design problem are described in
-Section~\ref{sec:methods}. The resulting feasible space, design region, terminal
-alloys, and gradient path are then presented and discussed in
-Section~\ref{sec:results}. Finally, conclusions and future work are given in
-Section~\ref{sec:conclusion}. The overall workflow is summarized in
-Fig.~\ref{fig:overview}.
+The activation screening, property calculations, and path design are described in
+Section~\ref{sec:methods}; the feasible space, design region, terminal alloys, and
+gradient path are presented and discussed in Section~\ref{sec:results}; and
+conclusions and future work are given in Section~\ref{sec:conclusion}. The workflow
+is summarized in Fig.~\ref{fig:overview}.
 
 \begin{figure*}[!t]
   \centering

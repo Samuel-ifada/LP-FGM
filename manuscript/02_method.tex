@@ -6,8 +6,7 @@
 
 The reduced-activation feasible space is defined over the eleven-element
 \ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system, sampled on a \(5\)~at.\% grid, using
-the \emph{FLARE} activation model~\cite{Marquez2026FLARE} together with linear
-programming. \emph{FLARE} is a reduced-order model that estimates the
+the \emph{FLARE} activation model~\cite{Marquez2026FLARE} and linear programming. \emph{FLARE} is a reduced-order model that estimates the
 neutron-activation response of an alloy, including gas generation, displacement
 damage, decay heat, and contact dose rate, as a composition-weighted sum of
 precomputed elemental contributions.
@@ -25,19 +24,18 @@ require about 30 million. \emph{FLARE} avoids these repeated calculations, becau
 its elemental responses are computed once and combined for any
 alloy~\cite{Marquez2026FLARE}: one call of the FLARE package returns all 4,536
 tabulated conditions for a composition in about 1~s on a single core. FLARE is
-therefore used here to screen the full space, and the few compositions of the final
-design can afterwards be verified with an inventory code, at a cost set by the length
+therefore used to screen the full space, and the few compositions of the final
+design can be verified afterwards with an inventory code, at a cost set by the length
 of the path rather than by the size of the grid.
 
 The responses are evaluated under the irradiation conditions summarized in
 \Cref{tab:ind_variables}: a two-year irradiation time with decay times of one
 second, one month, and 100 years, corresponding to the immediate post-irradiation,
 maintenance, and long-term waste management scenarios. Because the first wall
-combines two materials, two references are used, namely the two materials that the
-graded wall joins in current first-wall concepts such as the European
+combines two materials, two references are used: the materials that the graded
+wall joins in current first-wall concepts such as the European
 DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference
-plasma-facing armor, owing to its high melting point, low sputtering yield, and high
-thermal conductivity~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the
+plasma-facing armor~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the
 reference structural steel, a reduced-activation ferritic--martensitic steel whose
 composition was itself chosen to limit long-term
 activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}.
@@ -70,8 +68,8 @@ Decay Time                     & 1 second \& 1 month \& 100 years \\
 \end{table}
 
 The conventional way to apply these baselines, exhaustive enumeration, is to
-generate every grid composition, evaluate its responses, and discard those that fall
-outside the limits, at a cost that grows with the number of grid points and
+generate every grid composition, evaluate its responses, and discard those outside
+the limits, at a cost that grows with the number of grid points and
 therefore combinatorially with the number of elements and the grid resolution. This
 is avoided here by exploiting the structure of the screening problem. For an alloy
 with atomic fractions \(\mathbf{x}=(x_1,\dots,x_N)\), \(N=11\), FLARE weights the gas
@@ -112,10 +110,9 @@ also linear in the fractions of its constituents, a predefined alloy can enter a
 dimension of the space, as in graph-based CGA design with multi-component
 constituents~\cite{obrist2026graph}. EUROFER97 itself could thus be a dimension, so
 that the gradient is screened all the way to the steel it is bonded to. Adding elements enlarges the
-grid combinatorially, whereas the cost of the screen grows with the size of the
-feasible set.
-The resulting reduced-activation feasible space is the starting point for the
-property calculations and gradient path design that follow.
+grid combinatorially, whereas the cost of the screen grows only with the size of the
+feasible set, which is the starting point for the property calculations and path
+design that follow.
 
 The LP screen was benchmarked against exhaustive enumeration, performed with the
 FLARE script used in this work, which evaluates FLARE once per composition in
@@ -124,9 +121,8 @@ The comparison was made on two nested subspaces of the eleven-element system, ea
 containing W and the next elements of the system in order: a four-element space
 (\ch{Ti-V-Ta-W}; 1,771 compositions) and a six-element space
 (\ch{Ti-V-Ta-Nb-Mo-W}; 53,130 compositions), both on the \(5\)~at.\% grid and with
-the same \(10\times\) references. Each script was timed as a whole, from its first
-line to the last file written, so that the runtimes include start-up and file
-output. The LP script reads only the elements of the space, evaluates FLARE for the
+the same \(10\times\) references. Each script was timed from its first line to the
+last file written, so the runtimes include start-up and file output. The LP script reads only the elements of the space, evaluates FLARE for the
 pure elements, constructs \(\mathbf{G}\mathbf{x}\le\mathbf{h}\), enumerates the grid
 points inside \(P\), and writes their responses to file; the polytope vertices, used
 only for Fig.~\ref{fig:polytope}, are not computed. All runs used single nodes of the
@@ -149,15 +145,13 @@ files of the retained compositions for LP.
 \subsection{Property Calculations}
 \label{sec:feasible-space-props}
 
-The surviving compositions were characterized by high-throughput calculations of
-the properties on which the design depends. Because direct experimental
-characterization is impractical for the number of candidates considered,
-physically motivated models were used as first-order estimates: the
-Maresca--Curtin model for yield strength, the Pugh ratio for intrinsic ductility,
-and CALPHAD for phase stability, melting behavior, and thermophysical properties.
+Because measurement is impractical for this many candidates, the properties on
+which the design depends were estimated with physically motivated, high-throughput
+models: the Maresca--Curtin model for yield strength, the Pugh ratio for intrinsic
+ductility, and CALPHAD for phase stability, melting behavior, and thermophysical
+properties.
 
-
-Yield strength was estimated with the Maresca--Curtin (MC) model for body-centered
+Yield strength was estimated with the Maresca--Curtin model for body-centered
 cubic random solid solutions~\cite{maresca2020mechanistic}, following the
 methodology previously applied to the screening of refractory
 multi-principal-element alloys~\cite{vela2023data}. The model relates strength to
@@ -221,7 +215,7 @@ for single-phase BCC stability and heat removal: a composition was retained only
 its BCC phase fraction is at least \(0.98\) at \(500\), \(600\), and
 \(\SI{650}{\celsius}\) and its thermal conductivity at \(\SI{25}{\celsius}\)
 exceeds \(\SI{16}{\watt\per\meter\per\kelvin}\). Both criteria apply to every layer
-of the wall, on either side. A single disordered BCC solid solution is required
+of the wall. A single disordered BCC solid solution is required
 because sigma, mu, Laves, and ordered phases are hard intermetallics that embrittle
 refractory alloys, and single-phase stability is the standard first filter in
 high-throughput refractory alloy
@@ -235,8 +229,8 @@ limiting~\cite{zinkle2000operating,stork2014developing,zinkle2017development}. T
 fraction \(0.98\), rather than unity, tolerates up to \(2\)~mol\% of minor phases
 arising from the numerical tolerance of the equilibrium calculation, while
 excluding any meaningful intermetallic fraction. The conductivity criterion ensures
-that every layer can pass the surface heat flux to the coolant. The value of
-\(\SI{16}{\watt\per\meter\per\kelvin}\) is a lower bound set at the level of
+that every layer can pass the surface heat flux to the coolant. The bound of
+\(\SI{16}{\watt\per\meter\per\kelvin}\) is set at the level of
 austenitic stainless steel~\cite{kim1975thermophysical}, compared with about \(28\)
 for EUROFER97~\cite{tavassoli2004materials} and about
 \(\SI{175}{\watt\per\meter\per\kelvin}\) for tungsten~\cite{tolias2017analytical},
@@ -255,11 +249,9 @@ the graph separates into connected subgraphs. The largest subgraph offers the wi
 contiguous space for a gradient and is carried forward as the design
 region~\cite{obrist2026graph}.
 
-\textbf{Material classes and terminal alloys.} The first wall is a two-material
-system: a plasma-facing material, Material~A, faces the plasma, and a structural
-material, Material~B, carries the load, with the graded layers joining them. Each
-composition of the design region is therefore classified by the requirements of the
-side it could serve. A composition is a Material~A candidate if its solidus exceeds
+\textbf{Material classes and terminal alloys.} The plasma-facing material is
+denoted Material~A, and the structural material, Material~B. Each composition of
+the design region is classified by the requirements of the side it could serve. A composition is a Material~A candidate if its solidus exceeds
 \(\SI{2200}{\celsius}\) and its yield strength at \(\SI{600}{\celsius}\),
 \(\sigma_y^{600}\), is at least \(\SI{300}{\mega\pascal}\), and a Material~B
 candidate if \(B/G \ge 2.6\) and \(\sigma_y^{650} \ge \SI{250}{\mega\pascal}\).
@@ -355,8 +347,8 @@ et al.~\cite{kirk2018gradient,kirk2021monotonic}:
 \end{aligned}
 \label{eq:problem}
 \end{equation}
-with every step a single \(5\)~at.\% exchange and, in this work, the monotonicity
-requirements imposed as hard constraints, so that every LOI and LOD term in
+with every step a single \(5\)~at.\% exchange and the monotonicity requirements
+imposed as hard constraints, so that every LOI and LOD term in
 \Cref{eq:cost} is zero on a feasible path. Because every step has the same length,
 \(0.05\sqrt{2}\), the cost then reduces to the number of steps \(L\), and the design
 path is the shortest monotonic path, which, as noted by Hanagan et al., also
@@ -364,12 +356,11 @@ minimizes the number of layers required to print the
 gradient~\cite{hanagan2025sfe}. The constraints are imposed on the graph itself:
 each undirected edge is expanded into its two directed steps, and a step is kept
 only if both compositions belong to \(Z_{\mathrm{free}}\) and the CTE does not
-decrease and the solidus does not increase across it. The problem is then solved exactly by
+decrease and the solidus does not increase across it. The problem is then solved by
 Dijkstra's algorithm~\cite{dijkstra1959note} with unit step weights. Because every
-composition property is computed once and stored with the graph, the search returns
-the optimal path exactly rather than approximately, in contrast to the
-sampling-based planners used previously~\cite{kirk2018gradient,kirk2021monotonic},
-and requires no choice of the weight \(w\). Several paths may share the minimum
-length; these are equally optimal under this cost, and the algorithm returns one of
-them deterministically. The returned path is verified step by step against all of
-these constraints.
+property is computed once and stored with the graph, the search returns the exact
+optimum rather than an approximation, in contrast to the sampling-based planners
+used previously~\cite{kirk2018gradient,kirk2021monotonic}, and requires no choice of
+the weight \(w\). Several paths may share the minimum length; these are equally
+optimal, and the algorithm returns one of them deterministically. The returned path
+is verified step by step against all constraints.

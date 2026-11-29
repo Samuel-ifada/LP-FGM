@@ -18,7 +18,7 @@ linear inequality, and the reduced-activation compositions form a convex polytop
 that linear programming delimits directly. The LP screen identified \(61{,}303\)
 unique compositions of the \(30{,}045{,}015\) on the \(5\)~at.\% grid without
 generating the infeasible remainder. Benchmarked against exhaustive enumeration with
-FLARE, it retained exactly the same compositions while reducing the runtime from up
+FLARE, it retained the same compositions while reducing the runtime from up
 to \(13{,}682\)~s to under \(50\)~s, the peak memory from \(12.0\) to \(3.6\)~GB on
 48 cores, and the storage from \(176.9\) to \(0.51\)~MB, and its cost grew only
 slightly as the composition space grew thirtyfold.
@@ -43,7 +43,7 @@ from meeting anywhere along the gradient.
 Both parts of the formulation extend beyond this application: the constraint-first
 screening applies to any screening model whose responses are linear in composition,
 and the path design applies to any graded alloy that must be monotonic in one or
-more properties. Several directions follow for future work. First, the activation
+more properties. Several directions remain for future work. First, the activation
 responses of the terminal alloys and selected intermediate layers should be verified
 with full inventory calculations, for example with FISPACT-II, to confirm the FLARE
 estimates on which the screen rests. Second, the CTE, solidus, and strength of these

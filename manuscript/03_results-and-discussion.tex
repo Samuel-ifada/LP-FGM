@@ -25,8 +25,8 @@ is considered. Every composition retained here, and therefore every layer of the
 final gradient, stays within a factor of ten of its reference material for all
 activation responses under the conditions of Table~\ref{tab:ind_variables}.
 
-The LP construction returns exactly the compositions that exhaustive enumeration
-finds, at a small fraction of the cost (Fig.~\ref{fig:benchmark}). In both test
+The LP construction returns the same compositions as exhaustive enumeration at a
+small fraction of the cost (Fig.~\ref{fig:benchmark}). In both test
 spaces, the two methods retained the same \(11\) compositions under the
 \(10\times\)W reference and the same \(231\) under the \(10\times\)EUROFER97
 reference, compared composition by composition at every core count; the six-element
@@ -51,12 +51,12 @@ compositions and needs no input file.
 
 Because FLARE is linear in composition, exhaustive enumeration can also be written as
 a single matrix product of the pure-element responses, which removes the cost of
-calling FLARE for each composition. Every grid point must nevertheless still be
+calling FLARE for each composition. Every grid point must nevertheless be
 generated, evaluated, and stored, and the number of grid points grows
 combinatorially with the number of elements and the grid resolution, from
 \(3.0\times10^{7}\) at \(5\)~at.\% to about \(8\times10^{9}\) at \(2.5\)~at.\% for
-eleven elements. The LP construction visits only the compositions inside \(P\) and,
-in addition, provides the feasible region itself as a polytope rather than as a list
+eleven elements. The LP construction visits only the compositions inside \(P\) and
+also provides the feasible region itself as a polytope rather than as a list
 of points, so its advantage widens as the design space is refined.
 
 \begin{figure*}[!t]
@@ -94,9 +94,9 @@ compositions, near the Fe corner and in the interior of the simplex, that satisf
 every screen yet cannot be reached from Subgraph~1 without passing through a
 composition that fails one. This separation cannot be read from a projection of the
 composition space, in which distant compositions may appear adjacent, and is found
-only from the connectivity of the graph~\cite{obrist2026graph}. Subgraph~1 is the
-only region in which a gradient can be built from feasible layers alone, and it is
-the design region.
+only from the connectivity of the graph~\cite{obrist2026graph}. Subgraph~1, the
+only region in which a gradient can be built from feasible layers alone, is the
+design region.
 
 The element distributions of the subgraphs (Fig.~\ref{fig:clusters}b--d), plotted
 in the manner of Obrist et al.~\cite{obrist2026graph}, show that the two islands are
@@ -166,17 +166,16 @@ multicomponent alloys. Their linear CTE at \(600^{\circ}\)C, \(5.03\) and
 \subsection{Gradient Path with Monotonic CTE and Solidus}
 \label{subsec:path}
 
-A gradient that joins the two materials while satisfying every requirement exists.
-Of the \(686\)
-compositions of the design region, \(293\) are admissible layers
+A gradient joining the two materials that satisfies every requirement exists. Of
+the \(686\) compositions of the design region, \(293\) are admissible layers
 (\(Z_{\mathrm{free}}\)), and of the \(7{,}348\) directed single-exchange steps,
 \(2{,}714\) join two admissible layers and satisfy the monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
 \ch{W90V5Re5} to \ch{W15V75Ti10} (Figs.~\ref{fig:path-map} and~\ref{fig:path-composition}),
 verified step by step, with every LOI and LOD term of \Cref{eq:cost} equal to zero. No path between these terminals can
 be shorter, with or without monotonicity: \(75\)~at.\% W and \(5\)~at.\% Re must be
-removed, \(5\)~at.\% per step. Requiring the CTE and the solidus to be monotonic at
-the same time therefore adds no layers to the wall.
+removed, \(5\)~at.\% per step. Requiring a monotonic CTE and solidus therefore adds
+no layers to the wall.
 
 \begin{figure}[H]
   \centering
@@ -254,5 +253,5 @@ path, in particular for the vanadium-rich layers, should be confirmed by measure
 on the terminal alloys and selected intermediate layers before the gradient is
 built. Second, the path ensures that the CTE changes in one direction only, but the
 thermal stresses in the graded wall were not computed; such an analysis requires
-the layer thicknesses and the through-wall temperature field and was considered
-outside the scope of this work, as it would not change the path design methodology.
+the layer thicknesses and the through-wall temperature field and is beyond the
+scope of this work, as it would not change the path design method.
