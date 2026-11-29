@@ -44,11 +44,11 @@ activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016material
 Each is the material that a layer on its side of the wall replaces. The responses of
 pure W therefore serve as the baseline for plasma-facing compositions and those of
 EUROFER97 as the baseline for structural compositions, and a composition is retained
-if each of its responses stays within a deviation factor of \(\phi=10\) of the
+if each of its responses stays within a deviation factor of \(f=10\) of the
 corresponding baseline value.
 Normalizing activation responses to reference materials is common in scoping
 studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}. The factor
-\(\phi=10\) is a design choice: an order-of-magnitude band that admits compositions
+\(f=10\) is a design choice: an order-of-magnitude band that admits compositions
 whose activation is comparable to that of materials already accepted for the
 first wall, without implying that a specific regulatory limit is
 met~\cite{rocco1991criteria}.
@@ -79,13 +79,13 @@ production, decay heat, and contact dose rate of the pure elements by their mass
 fractions \(w_i=M_i x_i/\sum_j M_j x_j\), where \(M_i\) is the atomic mass, and the
 displacement damage by their atomic fractions~\cite{Marquez2026FLARE}. With
 \(A_{ri}\) the response \(r\) of pure element \(i\) and \(b_r\) that of the
-reference, the criterion \(\sum_i w_i A_{ri}\le\phi\,b_r\) becomes linear in
+reference, the criterion \(\sum_i w_i A_{ri}\le f\,b_r\) becomes linear in
 \(\mathbf{x}\) once it is multiplied through by the alloy mass
 \(\sum_j M_j x_j>0\), and the displacement-damage criterion is linear as it stands:
 \begin{equation}
-\sum_{i=1}^{N} M_i\,\bigl(A_{ri}-\phi\,b_r\bigr)\,x_i\le 0,
+\sum_{i=1}^{N} M_i\,\bigl(A_{ri}-f\,b_r\bigr)\,x_i\le 0,
 \qquad
-\sum_{i=1}^{N} A_{\mathrm{DPA},i}\,x_i\le\phi\,b_{\mathrm{DPA}}.
+\sum_{i=1}^{N} A_{\mathrm{DPA},i}\,x_i\le f\,b_{\mathrm{DPA}}.
 \label{eq:rows}
 \end{equation}
 The boundary of each criterion is therefore a flat surface in composition space
