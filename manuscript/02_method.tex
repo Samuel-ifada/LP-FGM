@@ -24,16 +24,28 @@ composition would require 378 inventory calculations, and screening the
 require about 30 million. \emph{FLARE} avoids these repeated calculations, because
 its elemental responses are computed once and combined for any
 alloy~\cite{Marquez2026FLARE}: one call of the FLARE package returns all 4,536
-tabulated conditions for a composition in about 1~s on a single core.
+tabulated conditions for a composition in about 1~s on a single core. FLARE is
+therefore used here to screen the full space, and the few compositions of the final
+design can afterwards be verified with an inventory code, at a cost set by the length
+of the path rather than by the size of the grid.
 
 The responses are evaluated under the irradiation conditions summarized in
 \Cref{tab:ind_variables}: a two-year irradiation time with decay times of one
 second, one month, and 100 years, corresponding to the immediate post-irradiation,
 maintenance, and long-term waste management scenarios. Because the first wall
-combines two materials, two references are used: the responses of pure W serve as
-the baseline for plasma-facing compositions and those of EUROFER97 as the baseline
-for structural compositions, and a composition is retained if each of its responses
-stays within a deviation factor of \(\phi=10\) of the corresponding baseline value.
+combines two materials, two references are used, namely the two materials that the
+graded wall joins in current first-wall concepts such as the European
+DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference
+plasma-facing armour, owing to its high melting point, low sputtering yield, and high
+thermal conductivity~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the
+reference structural steel, a reduced-activation ferritic--martensitic steel whose
+composition was itself chosen to limit long-term
+activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}.
+Each is the material that a layer on its side of the wall replaces. The responses of
+pure W therefore serve as the baseline for plasma-facing compositions and those of
+EUROFER97 as the baseline for structural compositions, and a composition is retained
+if each of its responses stays within a deviation factor of \(\phi=10\) of the
+corresponding baseline value.
 Normalizing activation responses to reference materials is common in scoping
 studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}. The factor
 \(\phi=10\) is a design choice: an order-of-magnitude band that admits compositions
@@ -95,6 +107,13 @@ which a feasible composition still exists, and only the grid values between thes
 bounds are explored. Every grid composition inside \(P\) is thus found without
 generating or evaluating the infeasible majority of the grid. The construction is not specific to
 FLARE and applies to any screening model whose responses are linear in composition.
+Nor is it limited to pure elements: because the responses of a mixture of alloys are
+also linear in the fractions of its constituents, a predefined alloy can enter as one
+dimension of the space, as in graph-based CGA design with multi-component
+constituents~\cite{obrist2026graph}. EUROFER97 itself could thus be a dimension, so
+that the gradient is screened all the way to the steel it is bonded to. Adding elements enlarges the
+grid combinatorially, whereas the cost of the screen grows with the size of the
+feasible set.
 The resulting reduced-activation feasible space is the starting point for the
 property calculations and gradient path design that follow.
 
