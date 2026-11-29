@@ -1,6 +1,6 @@
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/LP-FLARE-polytope-5at-10x.pdf}
+  \includegraphics[width=0.7\textwidth]{figures/LP-FLARE-polytope-5at-10x.pdf}
   \caption{Activation-feasible compositions from the LP screen, projected onto the
 eleven-element composition simplex. The left panel shows the \(10\times\)W
 feasible region, and the right panel the \(10\times\)EUROFER97 region, with feasible
@@ -61,7 +61,8 @@ of points, so its advantage widens as the design space is refined.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_lp_benchmark.pdf}
+  \includegraphics[width=0.85
+\textwidth]{figures/fig_lp_benchmark.pdf}
   \caption{Cost of identifying the activation-feasible compositions by exhaustive
   enumeration (FLARE evaluated for every grid composition) and by linear programming
   (LP), for the four-element (\ch{Ti-V-Ta-W}, 1,771 compositions) and six-element
@@ -81,7 +82,7 @@ Merging the two activation-feasible sets, in which \(204\) compositions are feas
 under both references, gives \(61{,}303\) unique compositions. Of these, \(700\)
 (\(1.1\%\)) satisfy the phase-stability and conductivity criteria of
 Section~\ref{sec:joinable}. Phase stability is the decisive filter: \(50{,}365\) compositions
-conduct heat adequately, but only \(706\) remain single-phase BCC at all three
+conduct heat adequately but only \(706\) remain single-phase BCC at all three
 temperatures. The reduced-activation space is therefore dominated by compositions
 that would form intermetallics in service, and a gradient designed without a phase
 constraint would almost certainly pass through them.
@@ -98,28 +99,28 @@ only from the connectivity of the graph~\cite{obrist2026graph}. Subgraph~1, the
 only region in which a gradient can be built from feasible layers alone, is the
 design region.
 
-The element distributions of the subgraphs (Fig.~\ref{fig:clusters}b--d), plotted
+The element distributions of the subgraphs (Fig.~\ref{fig:clusters}b-d), plotted
 in the manner of Obrist et al.~\cite{obrist2026graph}, show that the two islands are
 chemically unlike the design region. Subgraph~2 consists of Fe-based alloys with
 \(80\)--\(100\)~at.\% Fe and at most \(20\)~at.\% V or \(15\)~at.\% Cr, and Subgraph~3
-of near-equiatomic Ti--Fe alloys with \(40\)--\(50\)~at.\% Ti, \(35\)--\(50\)~at.\% Fe,
+of near-equiatomic Ti-Fe alloys with \(40\)--\(50\)~at.\% Ti, \(35\)-\(50\)~at.\% Fe,
 and up to \(15\)~at.\% Zr or \(10\)~at.\% Cr. Neither island contains W, so neither
 could provide the tungsten-rich plasma-facing side of the wall. Subgraph~1, by
 contrast, spans both sides. It is a V-rich refractory region, with V present in
-\(98\%\) of its compositions and most common at \(60\)--\(65\)~at.\%, and it extends
-to the W-rich corner: W, Cr, and Ti each range up to \(75\)--\(100\)~at.\%. Re and
+\(98\%\) of its compositions and most common at \(60\)-\(65\)~at.\%, and it extends
+to the W-rich corner: W, Cr, and Ti each range up to \(75\)-\(100\)~at.\%. Re and
 Fe never exceed \(15\)~at.\% in Subgraph~1, and \(87\%\) of its compositions contain
 no Fe at all.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_subgraphs.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig1_subgraphs.pdf}
   \caption{(a) Connected subgraphs of the \(700\) compositions that pass the
   activation, single-phase BCC, and thermal-conductivity screens, projected onto
   the eleven-element composition space, with each element at a vertex. Circled
   numbers identify the subgraphs: Subgraph~1 (blue, \(686\) compositions) is the
   design region, and Subgraphs~2 (green) and~3 (red) are isolated islands of eight
-  and six compositions. (b--d) Element distributions of Subgraphs~1--3. Each line
+  and six compositions. (b-d) Element distributions of Subgraphs~1-3. Each line
   gives, for one element, the fraction of the subgraph's alloys that contain it at
   each content on the \(5\)~at.\% grid, so the points of a line sum to one; only the
   elements present in a subgraph are shown.}
@@ -134,7 +135,7 @@ Classifying the design region by the two sides of the wall (Section~\ref{sec:joi
 gives \(139\) plasma-facing compositions (Material~A), \(169\) structural
 compositions (Material~B), and \(18\) that qualify for both (Material~AB); the
 remaining \(360\) are Intermediate (Fig.~\ref{fig:categories}). The two materials
-occupy opposite ends of the design region, Material~A the tungsten-rich corner and
+occupy opposite ends of the design region, with Material~A the tungsten-rich corner and
 Material~B the vanadium-rich region, with Material~AB between them, where high
 melting point and ductility coexist. Of the Intermediate compositions, \(193\)
 satisfy the melting or ductility criterion but fall below the EUROFER97-level
@@ -179,8 +180,8 @@ no layers to the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig3_design_path_map.pdf}
-  \caption{The design path in W--V composition space, with the remaining path
+  \includegraphics[width=0.85\linewidth]{figures/fig3_design_path_map.pdf}
+  \caption{The design path in W-V composition space, with the remaining path
   elements (Ti and Re) as the balance, so that the origin corresponds to pure
   Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
   it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and gray
@@ -196,18 +197,18 @@ steps (Fig.~\ref{fig:path-profiles}). The linear CTE rises at every step, from
 \(9.36\times10^{-6}\)~K\(^{-1}\) at \(650^{\circ}\)C, in nearly equal increments of
 \(0.18\)--\(0.28\times10^{-6}\)~K\(^{-1}\). The largest step is less than a
 twenty-fifth of the mismatch of about \(8\times10^{-6}\)~K\(^{-1}\) at a direct
-tungsten--steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
+tungsten-steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
 \(3449\) to \(2262\)~K, most steeply (\(150\)--\(160\)~K per step) in the first two
 tungsten-rich layers, so every layer melts at a temperature at least as high as the
 layers behind it, matching the temperature drop through the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
   \caption{Linear CTE at \(600\) and \(650^{\circ}\)C (left axis, vermilion and
   orange) and solidus (right axis, blue) along the design path, from the plasma-facing
   terminal (path index~0) to the structural terminal (path index~16). The CTE never
-  decreases and the solidus never increases from one layer to the next.}
+  decreases, and the solidus never increases from one layer to the next.}
   \label{fig:path-profiles}
 \end{figure}
 
@@ -235,11 +236,11 @@ cannot form anywhere along the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/fig5_composition_profile.pdf}
+  \includegraphics[width=0.8\linewidth]{figures/fig5_composition_profile.pdf}
   \caption{Composition of W, V, Ti, and Re along the design path, from the
   plasma-facing terminal (path index~0) to the structural terminal (path
   index~16). Each step exchanges \(5\)~at.\% of one element for another: a W--V
-  gradient with Ti added at layers~2 and~15 and Re removed at the final layer.}
+  gradient with Ti added at layers~2 and~15, and Re removed at the final layer.}
   \label{fig:path-composition}
 \end{figure}
 
