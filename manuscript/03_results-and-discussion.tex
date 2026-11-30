@@ -212,17 +212,52 @@ layers behind it, matching the temperature drop through the wall.
   \label{fig:path-profiles}
 \end{figure}
 
-Properties that were not constrained along the path follow the same two-material
-logic. The Pugh ratio rises from \(2.00\) to \(3.03\) without a single decrease, so
+The other properties along the path follow the same two-material logic. The Pugh
+ratio, which was not constrained, rises from \(2.00\) to \(3.03\) without a single decrease, so
 ductility increases toward the load-bearing side, because every step removes
-tungsten or adds vanadium or titanium. The yield strength exceeds the EUROFER97-level
-limits on every layer, with minima of \(307\)~MPa at \(600^{\circ}\)C and
+tungsten or adds vanadium or titanium. The yield strength of every layer is at least
+\(300\)~MPa at \(600^{\circ}\)C and \(250\)~MPa at \(650^{\circ}\)C, with minima of \(307\)~MPa at \(600^{\circ}\)C and
 \(285\)~MPa at \(650^{\circ}\)C at the structural terminal and a maximum of \(824\)~MPa at
 \(600^{\circ}\)C for \ch{W55V35Ti5Re5}, where W and V are most mixed, so the graded
 layers are stronger than either material they join. The path passes through the
 classes in order, eleven Material~A layers, two Material~AB layers, and four
 Material~B layers (Fig.~\ref{fig:path-map}). The composition and properties of every
-layer are provided in the data repository (see Data Availability).
+layer are listed in Table~\ref{tab:path}.
+
+\begin{table*}[!t]
+\centering
+\caption{The design path: seventeen alloys connected by sixteen single
+\(5\)~at.\% exchanges, from the plasma-facing terminal (layer~0) to the structural
+terminal (layer~16). The linear CTE is non-decreasing at both temperatures and the solidus
+non-increasing at every step, and every layer has
+\(\sigma_y^{600} \ge 300\)~MPa and \(\sigma_y^{650} \ge 250\)~MPa; the Pugh ratio
+is reported, not constrained.}
+\label{tab:path}
+\begin{tabular}{cllcccccc}
+\toprule
+Layer & Composition (at.\%) & Step & \(T_s\) (K) & \(\alpha_{600}\) & \(\alpha_{650}\) & \(B/G\) & \(\sigma_y^{600}\) / \(\sigma_y^{650}\) (MPa) & Class \\
+ & & & & \multicolumn{2}{c}{(\(10^{-6}\)~K\(^{-1}\))} & & & \\
+\midrule
+0  & W$_{90}$V$_{5}$Re$_{5}$         & --                  & 3449 & 5.03 & 5.06 & 2.00 & 310 / 294 & A \\
+1  & W$_{85}$V$_{10}$Re$_{5}$        & W\,$-5$, V\,$+5$    & 3292 & 5.31 & 5.34 & 2.05 & 505 / 483 & A \\
+2  & W$_{80}$V$_{10}$Ti$_{5}$Re$_{5}$ & W\,$-5$, Ti\,$+5$  & 3141 & 5.52 & 5.56 & 2.07 & 506 / 483 & A \\
+3  & W$_{75}$V$_{15}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 3052 & 5.80 & 5.84 & 2.12 & 639 / 612 & A \\
+4  & W$_{70}$V$_{20}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2972 & 6.08 & 6.12 & 2.18 & 732 / 702 & A \\
+5  & W$_{65}$V$_{25}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2898 & 6.36 & 6.41 & 2.24 & 791 / 758 & A \\
+6  & W$_{60}$V$_{30}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2831 & 6.64 & 6.69 & 2.30 & 820 / 786 & A \\
+7  & W$_{55}$V$_{35}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2769 & 6.92 & 6.97 & 2.36 & 824 / 789 & A \\
+8  & W$_{50}$V$_{40}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2711 & 7.20 & 7.26 & 2.43 & 804 / 769 & A \\
+9  & W$_{45}$V$_{45}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2656 & 7.48 & 7.54 & 2.50 & 765 / 730 & A \\
+10 & W$_{40}$V$_{50}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2603 & 7.76 & 7.83 & 2.57 & 709 / 675 & A \\
+11 & W$_{35}$V$_{55}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2553 & 8.04 & 8.11 & 2.65 & 638 / 606 & AB \\
+12 & W$_{30}$V$_{60}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2503 & 8.32 & 8.39 & 2.73 & 557 / 526 & AB \\
+13 & W$_{25}$V$_{65}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2455 & 8.60 & 8.68 & 2.82 & 467 / 439 & B \\
+14 & W$_{20}$V$_{70}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2406 & 8.89 & 8.96 & 2.91 & 373 / 349 & B \\
+15 & W$_{15}$V$_{70}$Ti$_{10}$Re$_{5}$ & W\,$-5$, Ti\,$+5$ & 2334 & 9.09 & 9.17 & 2.96 & 342 / 319 & B \\
+16 & W$_{15}$V$_{75}$Ti$_{10}$        & Re\,$-5$, V\,$+5$  & 2262 & 9.28 & 9.36 & 3.03 & 307 / 285 & B \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 The path is also simple to build (Fig.~\ref{fig:path-composition}). Although it was
 planned in an eleven-element space, it uses only W, V, Ti, and Re: tungsten falls
