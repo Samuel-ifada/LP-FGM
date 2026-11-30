@@ -1,6 +1,6 @@
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/LP-FLARE-polytope-5at-10x.pdf}
+  \includegraphics[width=0.9\textwidth]{figures/LP-FLARE-polytope-5at-10x.pdf}
   \caption{Activation-feasible compositions from the LP screen, projected onto the
 eleven-element composition simplex. The left panel shows the \(10\times\)W
 feasible region, and the right panel the \(10\times\)EUROFER97 region, with feasible
@@ -33,8 +33,8 @@ reference, compared composition by composition at every core count; the six-elem
 space adds no feasible compositions because every composition containing Nb or Mo
 exceeds at least one limit. Exhaustive enumeration required \(384\) and
 \(13{,}682\)~s on four cores for the four- and six-element spaces, and still
-\(73\)--\(80\) and \(1{,}573\)--\(2{,}252\)~s on 48 and 32 cores, whereas LP completed
-either space in \(25\)--\(47\)~s at every core count. The cost of exhaustive
+\(73\)--\(80\) and \(1{,}573\)-\(2{,}252\)~s on 48 and 32 cores, whereas LP completed
+either space in \(25\)-\(47\)~s at every core count. The cost of exhaustive
 enumeration scales with the number of grid points: the six-element space, \(30\)
 times larger, took \(36\) times longer on four cores. The LP runtime increased by
 only about \(8\)~s, as it is set by the pure-element FLARE evaluations and the size of
@@ -61,14 +61,14 @@ of points, so its advantage widens as the design space is refined.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.85
+  \includegraphics[width=0.90
 \textwidth]{figures/fig_lp_benchmark.pdf}
   \caption{Cost of identifying the activation-feasible compositions by exhaustive
   enumeration (FLARE evaluated for every grid composition) and by linear programming
   (LP), for the four-element (\ch{Ti-V-Ta-W}, 1,771 compositions) and six-element
   (\ch{Ti-V-Ta-Nb-Mo-W}, 53,130 compositions) spaces on the \(5\)~at.\% grid.
   (a) Runtime of each complete script on one node of the Grace cluster with 4 to 48
-  cores. (b) Storage on disk of the files written by each workflow. Both methods
+  cores. (b) Disk storage of the files written by each workflow. Both methods
   retain identical compositions. Numbers above the bars are the measured values. Hardware and
   software are given in Section~\ref{sec:feasible-space}.}
   \label{fig:benchmark}
@@ -114,7 +114,7 @@ no Fe at all.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/fig1_subgraphs.pdf}
+  \includegraphics[width=0.85\textwidth]{figures/fig1_subgraphs.pdf}
   \caption{(a) Connected subgraphs of the \(700\) compositions that pass the
   activation, single-phase BCC, and thermal-conductivity screens, projected onto
   the eleven-element composition space, with each element at a vertex. Circled
@@ -143,9 +143,9 @@ strength, and \(184\) of these are ductile, vanadium-rich compositions that are 
 weak at \(650^{\circ}\)C. The strength requirement therefore limits chiefly the
 structural side of the wall.
 
-\begin{figure}[H]
+\begin{figure}[htp]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/fig2_categories.pdf}
+  \includegraphics[width=0.7\linewidth]{figures/fig2_categories.pdf}
   \caption{Material classes of the \(686\) compositions of the design region
   (Subgraph~1), projected onto the eleven-element composition space: Material~A
   (plasma-facing, maroon), Material~B (structural, blue), Material~AB (both,
@@ -180,7 +180,7 @@ no layers to the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\linewidth]{figures/fig3_design_path_map.pdf}
+  \includegraphics[width=0.8\linewidth]{figures/fig3_design_path_map.pdf}
   \caption{The design path in W-V composition space, with the remaining path
   elements (Ti and Re) as the balance, so that the origin corresponds to pure
   Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
@@ -236,7 +236,7 @@ cannot form anywhere along the wall.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.8\linewidth]{figures/fig5_composition_profile.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig5_composition_profile.pdf}
   \caption{Composition of W, V, Ti, and Re along the design path, from the
   plasma-facing terminal (path index~0) to the structural terminal (path
   index~16). Each step exchanges \(5\)~at.\% of one element for another: a W--V
