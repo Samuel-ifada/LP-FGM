@@ -1,70 +1,32 @@
 \section{Methods}
 \label{sec:methods}
-
 \subsection{Activation Screening by Linear Programming}
 \label{sec:feasible-space}
+The reduced-activation feasible space, defined here as the set of alloy compositions that satisfy the prescribed activation constraints, is identified over the eleven-element
+\ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system, sampled on a \(5\)~at.\% grid,
+using the \emph{FLARE} framework~\cite{Marquez2026FLARE} and linear programming. This reduced-order model estimates the neutronic response of an alloy, including neutron activation, gas generation, displacement damage, decay heat, and contact dose rate. These quantities are computed as composition-weighted sums of precomputed elemental contributions.
 
-The reduced-activation feasible space is defined over the eleven-element
-\ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system, sampled on a \(5\)~at.\% grid, using
-the \emph{FLARE} activation model~\cite{Marquez2026FLARE} and linear programming. \emph{FLARE} is a reduced-order model that estimates the
-neutron-activation response of an alloy, including gas generation, displacement
-damage, decay heat, and contact dose rate, as a composition-weighted sum of
-precomputed elemental contributions.
+Codes such as FISPACT-II~\cite{sublet2017fispact} solve coupled transmutation and decay equations to predict how nuclide populations evolve during irradiation and subsequent cooling. A separate calculation is required for each material composition and irradiation scenario. The \emph{FLARE} database covers six first-wall spectra, seven flux levels, and nine irradiation times, each with twelve decay times~\cite{Marquez2026FLARE}, so reproducing its coverage for a single composition would require 378 such calculations, and screening the 30,045,015 compositions of the 5~at.\% grid, even under a single scenario, would require about 30 million. \emph{FLARE} avoids these repeated calculations because its elemental responses are computed once and combined for any alloy~\cite{Marquez2026FLARE}: one call of the \emph{FLARE} package returns all 4,536 tabulated conditions for a composition in about 1~s on a single core.
 
-Inventory codes such as FISPACT-II~\cite{sublet2017fispact} compute activation
-responses by solving the coupled transmutation and decay equations for every
-nuclide produced during irradiation and cooling, and a separate calculation is
-required for each composition and each irradiation scenario. The FLARE database covers six
-first-wall spectra, seven flux levels, and nine irradiation times, each with twelve
-decay times~\cite{Marquez2026FLARE}, so reproducing its coverage for a single
-composition would require 378 inventory calculations, and screening the
-30,045,015 compositions of the \(5\)~at.\% grid even under a single scenario would
-require about 30 million. \emph{FLARE} avoids these repeated calculations, because
-its elemental responses are computed once and combined for any
-alloy~\cite{Marquez2026FLARE}: one call of the FLARE package returns all 4,536
-tabulated conditions for a composition in about 1~s on a single core. FLARE is
-therefore used to screen the full space, and the few compositions of the final
-design can be verified afterwards with an inventory code, at a cost set by the length
-of the path rather than by the size of the grid.
-
-The responses are evaluated under the irradiation conditions summarized in
-\Cref{tab:ind_variables}: a two-year irradiation time with decay times of one
-second, one month, and 100 years, corresponding to the immediate post-irradiation,
-maintenance, and long-term waste management scenarios. Because the first wall
-combines two materials, two references are used: the materials that the graded
-wall joins in current first-wall concepts such as the European
-DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference
-plasma-facing armor~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the
-reference structural steel, a reduced-activation ferritic--martensitic steel whose
-composition was itself chosen to limit long-term
-activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}.
-Each is the material that a layer on its side of the wall replaces. The responses of
-pure W therefore serve as the baseline for plasma-facing compositions and those of
-EUROFER97 as the baseline for structural compositions, and a composition is retained
-if each of its responses stays within a deviation factor of \(f=10\) of the
-corresponding baseline value.
-Normalizing activation responses to reference materials is common in scoping
-studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}. The factor
-\(f=10\) is a design choice: an order-of-magnitude band that admits compositions
-whose activation is comparable to that of materials already accepted for the
-first wall, without implying that a specific regulatory limit is
-met~\cite{rocco1991criteria}.
+All responses refer to a two-year irradiation under a mean first-wall flux of \(8\times10^{13}~\mathrm{n\,cm^{-2}\,s^{-1}}\) and are averaged arithmetically over the six spectra of \Cref{tab:spectra}. Five of them enter the screen. Displacement damage is expressed as the number of displacements per atom (dpa) reached by the end of irradiation. Transmutation gas, counted as the total mass of the hydrogen (\ch{^{1}H}, \ch{^{2}H}, \ch{^{3}H}) and helium (\ch{^{3}He}, \ch{^{4}He}) isotopes generated, and decay heat are both normalized to the alloy mass and read 1~s after shutdown. Contact dose rate, computed for a semi-infinite slab of the alloy, is read one month and 100 years after shutdown. These decay times stand for the end of operation, scheduled maintenance, and long-term waste storage.
 
 \begin{table}[H]
 \centering
-\caption{Irradiation conditions used in the \emph{FLARE} model to evaluate the
-activation responses of candidate alloys under first-wall neutron environments.}
-\label{tab:ind_variables}
-\begin{tabularx}{\columnwidth}{lX}
+\caption{First-wall neutron spectra available in \emph{FLARE}, representing DEMO and other deuterium-tritium (D-T) reactor designs that differ in coolant and breeding blanket~\cite{Marquez2026FLARE}. Each neutronic response is the arithmetic mean over all six.}
+\label{tab:spectra}
+\begin{tabular}{@{}cl@{}}
 \toprule
-\multicolumn{2}{c}{\textbf{Independent Variables}} \\
-\midrule
-First Wall Average Neutron Flux & \(8\times10^{13}~\mathrm{n/cm^2 s}\) \\
-Irradiation Time               & 2 years \\
-Decay Time                     & 1 second \& 1 month \& 100 years \\
-\bottomrule
-\end{tabularx}
+\textbf{Spectrum ID} & \textbf{Description} \\ \midrule
+S1 & DEMO, He-cooled pebble bed \\
+S2 & D-T fusion reactor, He-cooled LiPb \\
+S3 & D-T fusion reactor, He-cooled pebble bed \\
+S4 & D-T fusion reactor, water-cooled ceramic breeder \\
+S5 & D-T fusion reactor, water-cooled LiPb \\
+S6 & D-T ITER \\ \bottomrule
+\end{tabular}
 \end{table}
+
+The activation limits are set relative to two incumbent reference materials joined at the first wall in current concepts such as the European DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference plasma-facing armor~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the reference structural steel, a reduced-activation ferritic-martensitic steel whose composition was itself chosen to limit long-term activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}. A reference is satisfied when each of the five responses is at most \(f\) times its value for that reference, and a composition is kept when it satisfies W, EUROFER97, or both; of the two, W imposes the tighter limits. Normalizing neutronic responses to reference materials in this way is common in scoping studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}, and the factor \(f=10\) is a design choice: an order-of-magnitude band that admits compositions whose neutronic responses are comparable to those of materials already accepted for the first wall, without implying that any specific regulatory limit is met~\cite{rocco1991criteria}. Because each reference has its own limits, the W and EUROFER97 criteria define two separate feasible regions, and the retained compositions are the union of the two.
 
 The conventional way to apply these baselines, exhaustive enumeration, is to
 generate every grid composition, evaluate its responses, and discard those outside
@@ -209,13 +171,7 @@ model.
 \subsection{Gradient Path Design}
 \label{sec:joinable}
 
-\textbf{Design region.} The activation-feasible compositions were first screened
-for single-phase BCC stability and heat removal: a composition was retained only if
-its BCC phase fraction is at least \(0.98\) at \(500\), \(600\), and
-\(\SI{650}{\celsius}\) and its thermal conductivity at \(\SI{25}{\celsius}\)
-exceeds \(\SI{16}{\watt\per\meter\per\kelvin}\). Both criteria apply to every layer
-of the wall. A single disordered BCC solid solution is required
-because sigma, mu, Laves, and ordered phases are hard intermetallics that embrittle
+\textbf{Design region.} The activation-feasible compositions were first screened for nearly single-phase BCC stability and heat removal: a composition was retained only if its equilibrium BCC phase fraction was at least 0.98 at 500, 600, and 650~$^\circ$C and its thermal conductivity at 25~$^\circ$C exceeded 16~W\,m$^{-1}$\,K$^{-1}$. Both criteria apply to every layer of the wall. A predominantly disordered BCC solid solution is required because sigma, mu, Laves, and ordered phases are hard intermetallics that embrittle
 refractory alloys, and single-phase stability is the standard first filter in
 high-throughput refractory alloy
 design~\cite{senkov2015accelerated,senkov2018review,vela2023highthroughput}. The
