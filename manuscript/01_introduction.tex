@@ -94,9 +94,7 @@ high-entropy alloy design~\cite{sorkin2023lightweight}, are solved as linear
 programs for a given composition. Alloy design has likewise been framed as a
 constraint-satisfaction problem that maps the entire feasible composition region,
 using sampling or learned classifiers to locate its
-boundaries~\cite{arroyave2016inverse,galvan2017constraint,hardcastle2025gpc}, and
-simplex grids and traversal graphs have been developed for exploring composition
-spaces~\cite{nimplex}. To our knowledge, however, LP has not been used to delimit
+boundaries~\cite{arroyave2016inverse,galvan2017constraint,hardcastle2025gpc}. To our knowledge, however, LP has not been used to delimit
 the activation-feasible region of a multicomponent alloy space directly, an approach
 that yields the feasible compositions without evaluating the candidates one by one.
 
@@ -117,7 +115,8 @@ recently, the composition space has been represented as a graph of feasible
 compositions, enabling the design of multi-terminal graded
 structures~\cite{multiterminalCGA2024} and the identification of connected feasible
 regions for CGA design~\cite{obrist2026graph}. These methods, however, have treated
-monotonicity in one property at a time. The first wall requires two at once:
+monotonicity in one property at a time, and the extension of the cost function to
+several properties was left as future work~\cite{kirk2021monotonic}. The first wall requires two at once:
 a coefficient of thermal expansion (CTE) that never decreases, so that the
 expansion mismatch at every interface acts in the same direction, and a solidus
 that never increases, so that no layer melts at a lower temperature than a layer
@@ -142,13 +141,11 @@ by Dijkstra's algorithm, with no penalty weight to tune. Among the equally short
 paths, the one with the lowest melting-temperature mismatch, a manufacturability
 criterion, is selected. Unlike previous work, the
 approach imposes monotonicity in two properties at once while every layer remains
-reduced-activation, single-phase, and at least as strong as EUROFER97.
+reduced-activation, single-phase, and at least as strong as EUROFER97. The
+resulting path is the shortest possible between the two terminals, so the two
+monotonicity requirements add no layers to the wall.
 
-The activation screening, property calculations, and path design are described in
-Section~\ref{sec:methods}; the feasible space, design region, terminal alloys, and
-gradient path are presented and discussed in Section~\ref{sec:results}; and
-conclusions and future work are given in Section~\ref{sec:conclusion}. The workflow
-is summarized in Fig.~\ref{fig:overview}.
+The workflow is summarized in Fig.~\ref{fig:overview}.
 
 \begin{figure*}[!t]
   \centering

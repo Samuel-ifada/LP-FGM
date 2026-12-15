@@ -5,13 +5,6 @@ The joint between the plasma-facing and structural materials of the fusion first
 is limited by thermal-expansion mismatch and by the formation of brittle W--Fe
 intermetallics. In this work, a compositionally graded alloy was designed to bridge
 the two sides within the eleven-element \ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system.
-Activation screening was performed by linear programming on the composition-linear
-FLARE model, CALPHAD calculations restricted the space to single-phase BCC
-compositions of adequate thermal conductivity, the resulting design region was
-classified into plasma-facing and structural materials by solidus, Pugh ratio, and
-EUROFER97-level yield strength, and the gradient path between the two terminal alloys
-was planned on the composition graph with the lack-of-monotonicity cost function of
-Kirk et al., with monotonic CTE and solidus imposed as hard constraints.
 
 Because the FLARE responses are linear in composition, every activation limit is a
 linear inequality, and the reduced-activation compositions form a convex polytope
@@ -26,8 +19,9 @@ slightly as the composition space grew thirtyfold.
 Phase stability proved by far the most restrictive of the property criteria: of the
 \(61{,}303\) reduced-activation compositions, only \(700\) are single-phase BCC and
 thermally conductive, and \(686\) of these form one connected design region. Imposing
-monotonicity in CTE and solidus as hard constraints reduced the cost function to path
-length, so that the optimal path was found exactly by Dijkstra's algorithm with no
+monotonicity in CTE and solidus as hard constraints on the composition graph reduced
+the lack-of-monotonicity cost of Kirk et al., extended here to two properties, to
+path length, so that the optimal path was found exactly by Dijkstra's algorithm with no
 penalty weight to select; among the paths of equal length, the one with the lowest
 melting-temperature mismatch was selected. Using the cost function itself as the edge
 weight, without the hard constraints, returned the same path, so the two formulations

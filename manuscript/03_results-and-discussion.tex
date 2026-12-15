@@ -16,8 +16,7 @@ compositions as points and the projected vertex hull outlined.}
 The \(5\)~at.\% grid of the eleven-element system contains \(30{,}045{,}015\)
 compositions. The LP construction identifies \(210\) of them as feasible under the
 \(10\times\)W reference and \(61{,}297\) under the \(10\times\)EUROFER97 reference
-(Fig.~\ref{fig:polytope}), the two sets corresponding to the plasma-facing and
-structural sides of the wall. The difference of more than two orders of magnitude
+(Fig.~\ref{fig:polytope}). The difference of more than two orders of magnitude
 reflects the lower activation of pure W, for which ten times the baseline is the
 tighter bound. Although all eleven elements were free to vary, Ta, Nb, Mo, and Hf do
 not occur in either set: they are excluded by activation alone, before any property
@@ -165,8 +164,7 @@ multicomponent alloys. Their linear CTE at \(600^{\circ}\)C, \(5.03\) and
 \subsection{Gradient Path with Monotonic CTE and Solidus}
 \label{subsec:path}
 
-A gradient joining the two materials that satisfies every requirement exists. Of
-the \(686\) compositions of the design region, \(293\) are admissible layers
+Of the \(686\) compositions of the design region, \(293\) are admissible layers
 (\(Z_{\mathrm{free}}\)), and of the \(2{,}784\) directed single-exchange steps between
 admissible layers, \(1{,}057\) satisfy the monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
@@ -205,20 +203,18 @@ steps (Table~\ref{tab:path}). The linear CTE rises at every step, from
 twenty-fifth of the mismatch of about \(8\times10^{-6}\)~K\(^{-1}\) at a direct
 tungsten-steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
 \(3449\) to \(2262\)~K, most steeply (\(135\)--\(160\)~K per step) in the first two
-tungsten-rich layers, so every layer melts at a temperature at least as high as the
-layers behind it, matching the temperature drop through the wall.
+tungsten-rich layers.
 
 The other properties along the path follow the same two-material logic. The Pugh
 ratio, which was not constrained, rises from \(2.00\) to \(3.03\) without a single decrease, so
-ductility increases toward the load-bearing side, because every step removes
-tungsten or adds vanadium or titanium. The yield strength of every layer is at least
+ductility increases toward the load-bearing side, because every step replaces
+tungsten or rhenium with vanadium or titanium. The yield strength of every layer is at least
 \(300\)~MPa at \(600^{\circ}\)C and \(250\)~MPa at \(650^{\circ}\)C, with minima of \(307\)~MPa at \(600^{\circ}\)C and
 \(285\)~MPa at \(650^{\circ}\)C at the structural terminal and a maximum of \(850\)~MPa at
 \(600^{\circ}\)C for \ch{W60V35Re5}, so the graded
 layers are stronger than either material they join. The path passes through the
 classes in order, ten Material~A layers, three Material~AB layers, and four
-Material~B layers (Fig.~\ref{fig:path-map}). The composition, CTE, solidus,
-\(\delta_{T_m}\), and class of every layer are listed in Table~\ref{tab:path}.
+Material~B layers (Fig.~\ref{fig:path-map}).
 
 \begin{table*}[!t]
 \centering
