@@ -135,10 +135,12 @@ reduce this space to a connected, single-phase BCC design region, whose
 compositions are classified as plasma-facing or structural materials by solidus,
 Pugh ratio, and EUROFER97-level yield strength.
 The gradient path between the two terminal alloys is then planned on the
-composition graph with the cost function of Kirk et al.~\cite{kirk2021monotonic},
-with monotonicity in both CTE and solidus imposed as hard constraints. Under these
+composition graph with the cost function of Kirk et al., previously applied with
+sampling-based RRT* planners~\cite{kirk2021monotonic,hanagan2025sfe}, and with monotonicity in both CTE and solidus imposed as hard constraints. Under these
 constraints the cost reduces to path length, and the optimal path is found exactly
-by Dijkstra's algorithm, with no penalty weight to tune. Unlike previous work, the
+by Dijkstra's algorithm, with no penalty weight to tune. Among the equally short
+paths, the one with the lowest melting-temperature mismatch, a manufacturability
+criterion, is selected. Unlike previous work, the
 approach imposes monotonicity in two properties at once while every layer remains
 reduced-activation, single-phase, and at least as strong as EUROFER97.
 

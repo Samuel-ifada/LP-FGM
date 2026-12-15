@@ -28,7 +28,10 @@ Phase stability proved by far the most restrictive of the property criteria: of 
 thermally conductive, and \(686\) of these form one connected design region. Imposing
 monotonicity in CTE and solidus as hard constraints reduced the cost function to path
 length, so that the optimal path was found exactly by Dijkstra's algorithm with no
-penalty weight to select. The resulting path joins \ch{W90V5Re5} to \ch{W15V75Ti10}
+penalty weight to select; among the paths of equal length, the one with the lowest
+melting-temperature mismatch was selected. Using the cost function itself as the edge
+weight, without the hard constraints, returned the same path, so the two formulations
+agree. The resulting path joins \ch{W90V5Re5} to \ch{W15V75Ti10}
 in sixteen single \(5\)~at.\% exchanges, the minimum possible for these terminals, so
 the two monotonicity requirements are met at no cost in path length. Along it, the
 linear CTE at \(600^{\circ}\)C rises from \(5.03\) to \(9.28\times10^{-6}\)~K\(^{-1}\)
@@ -38,7 +41,7 @@ activation, and has a yield strength of at least \(300\)~MPa at \(600^{\circ}\)C
 \(250\)~MPa at \(650^{\circ}\)C, at or above that of EUROFER97. The
 Pugh ratio, although not constrained, also rises at every step, from \(2.00\) to
 \(3.03\). Although planned in an eleven-element space, the path contains only W, V,
-Ti, and Re and no Fe, which simplifies its deposition and keeps tungsten and iron
+Ti, and Re, with Ti in the last three layers only, and no Fe, which simplifies its deposition and keeps tungsten and iron
 from meeting anywhere along the gradient.
 
 Both parts of the formulation extend beyond this application: the constraint-first

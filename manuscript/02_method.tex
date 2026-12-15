@@ -312,10 +312,30 @@ gradient~\cite{hanagan2025sfe}. The constraints are imposed on the graph itself:
 each undirected edge is expanded into its two directed steps, and a step is kept
 only if both compositions belong to \(Z_{\mathrm{free}}\) and the CTE does not
 decrease and the solidus does not increase across it. The problem is then solved by
-Dijkstra's algorithm~\cite{dijkstra1959note} with unit step weights. Because every
+Dijkstra's algorithm~\cite{dijkstra1959note}. Because every
 property is computed once and stored with the graph, the search returns the exact
-optimum rather than an approximation, in contrast to the sampling-based planners
-used previously~\cite{kirk2018gradient,kirk2021monotonic}, and requires no choice of
-the weight \(w\). Several paths may share the minimum length; these are equally
-optimal, and the algorithm returns one of them deterministically. The returned path
-is verified step by step against all constraints.
+optimum rather than an approximation, in contrast to the sampling-based RRT* planners
+with which the cost has been applied previously~\cite{kirk2018gradient,kirk2021monotonic,hanagan2025sfe}, and requires no choice of
+the weight \(w\). Many paths, however, share the minimum length and are equally
+optimal under \Cref{eq:cost}. Among them, the path with the lowest summed
+melting-temperature mismatch of its layers is selected, where
+\begin{equation}
+\delta_{T_m}=\sqrt{\sum_{i}x_i\Bigl(1-\frac{T_{m,i}}{\bar{T}_m}\Bigr)^{2}},\qquad
+\bar{T}_m=\sum_{i}x_i\,T_{m,i},
+\label{eq:dtm}
+\end{equation}
+and \(T_{m,i}\) is the melting temperature of pure element \(i\). The quantity
+\(\delta_{T_m}\) is one of the phase-formation descriptors of high-entropy alloys and
+has the same form as the atomic-size mismatch~\cite{huang2021sshhea}. It is not the
+solidus of the alloy but a measure of how far apart the melting points of its
+elements lie, and it is used here as a simple, composition-based manufacturability
+indicator: a layer whose elements have similar melting points is expected to melt and
+mix more uniformly when deposited from blended elemental powders. Each step
+\(z_{k-1}\to z_k\) is given the weight \(1+\lambda\,\delta_{T_m}(z_k)\), with
+\(\lambda=10^{-3}\). The summed tie-break term of a shortest path is below \(0.01\),
+less than the weight of one step, so the search still returns a shortest monotonic
+path, and \(\delta_{T_m}\) only selects among paths of equal length. The returned path
+is verified step by step against all constraints, and its cost \(c(\sigma)\) is
+evaluated to confirm that every LOI and LOD term is zero. As a further check, the
+search is repeated with the step cost of \Cref{eq:cost}, with the same tie-break, as
+the edge weight and without the hard monotonicity constraints.

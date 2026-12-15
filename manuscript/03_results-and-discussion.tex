@@ -23,7 +23,8 @@ tighter bound. Although all eleven elements were free to vary, Ta, Nb, Mo, and H
 not occur in either set: they are excluded by activation alone, before any property
 is considered. Every composition retained here, and therefore every layer of the
 final gradient, stays within a factor of ten of its reference material for all
-activation responses under the conditions of Table~\ref{tab:ind_variables}.
+activation responses under the irradiation conditions of Section~\ref{sec:feasible-space}
+(Table~\ref{tab:spectra}).
 
 The LP construction returns the same compositions as exhaustive enumeration at a
 small fraction of the cost (Fig.~\ref{fig:benchmark}). In both test
@@ -74,7 +75,6 @@ of points, so its advantage widens as the design space is refined.
   \label{fig:benchmark}
 \end{figure*}
 
-
 \subsection{Phase Stability, Thermal Conductivity, and the Design Region}
 \label{subsec:subgraphs}
 
@@ -99,8 +99,8 @@ only from the connectivity of the graph~\cite{obrist2026graph}. Subgraph~1, the
 only region in which a gradient can be built from feasible layers alone, is the
 design region.
 
-The element distributions of the subgraphs (Fig.~\ref{fig:clusters}b-d), plotted
-in the manner of Obrist et al.~\cite{obrist2026graph}, show that the two islands are
+The element distributions of the subgraphs (Fig.~\ref{fig:clusters}b-d) show that
+the two islands are
 chemically unlike the design region. Subgraph~2 consists of Fe-based alloys with
 \(80\)--\(100\)~at.\% Fe and at most \(20\)~at.\% V or \(15\)~at.\% Cr, and Subgraph~3
 of near-equiatomic Ti-Fe alloys with \(40\)-\(50\)~at.\% Ti, \(35\)-\(50\)~at.\% Fe,
@@ -114,19 +114,18 @@ no Fe at all.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/fig1_subgraphs.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig1_subgraphs.pdf}
   \caption{(a) Connected subgraphs of the \(700\) compositions that pass the
   activation, single-phase BCC, and thermal-conductivity screens, projected onto
   the eleven-element composition space, with each element at a vertex. Circled
   numbers identify the subgraphs: Subgraph~1 (blue, \(686\) compositions) is the
   design region, and Subgraphs~2 (green) and~3 (red) are isolated islands of eight
-  and six compositions. (b-d) Element distributions of Subgraphs~1-3. Each line
-  gives, for one element, the fraction of the subgraph's alloys that contain it at
-  each content on the \(5\)~at.\% grid, so the points of a line sum to one; only the
-  elements present in a subgraph are shown.}
+  and six compositions. (b-d) KDE plots showing the elemental composition distributions of
+  Subgraphs~1-3. Each plot illustrates the relative spread of the elements of a
+  subgraph in relation to node density; elements present in fewer than \(5\%\) of a
+  subgraph's compositions are not shown.}
   \label{fig:clusters}
 \end{figure*}
-
 
 \subsection{Plasma-Facing and Structural Materials}
 \label{subsec:classification}
@@ -163,7 +162,6 @@ multicomponent alloys. Their linear CTE at \(600^{\circ}\)C, \(5.03\) and
 \(9.28\times10^{-6}\)~K\(^{-1}\), sets the expansion change of
 \(4.25\times10^{-6}\)~K\(^{-1}\) that the gradient must accommodate.
 
-
 \subsection{Gradient Path with Monotonic CTE and Solidus}
 \label{subsec:path}
 
@@ -172,122 +170,108 @@ the \(686\) compositions of the design region, \(293\) are admissible layers
 (\(Z_{\mathrm{free}}\)), and of the \(2{,}784\) directed single-exchange steps between
 admissible layers, \(1{,}057\) satisfy the monotonicity constraints. Dijkstra's
 algorithm on this graph returned a path of \(16\) steps (\(17\) alloys) from
-\ch{W90V5Re5} to \ch{W15V75Ti10} (Figs.~\ref{fig:path-map} and~\ref{fig:path-composition}),
+\ch{W90V5Re5} to \ch{W15V75Ti10} (Fig.~\ref{fig:path-map}),
 verified step by step, with every LOI and LOD term of \Cref{eq:cost} equal to zero. No path between these terminals can
 be shorter, with or without monotonicity: \(75\)~at.\% W and \(5\)~at.\% Re must be
 removed, \(5\)~at.\% per step. Requiring a monotonic CTE and solidus therefore adds
-no layers to the wall.
+no layers to the wall. Of the \(1{,}035\) monotonic paths of this minimum length, the
+selected path has the lowest summed melting-temperature mismatch (\Cref{eq:dtm}),
+\(\sum\delta_{T_m}=3.702\) over its seventeen layers, against up to \(3.892\) for the
+others, and no other path reaches this value. When the search is repeated with the
+cost of \Cref{eq:cost} as the edge weight and no hard monotonicity constraints,
+Dijkstra's algorithm returns the same path with zero penalty, so imposing the
+constraints and minimizing the cost function give the same design.
 
-\begin{figure}[H]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.8\linewidth]{figures/fig3_design_path_map.pdf}
-  \caption{The design path in W-V composition space, with the remaining path
-  elements (Ti and Re) as the balance, so that the origin corresponds to pure
-  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
-  it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and gray
-  if any screen removes it. The path (black line, one marker per layer) runs from the
-  plasma-facing terminal \ch{W90V5Re5} (yellow star) to the structural terminal
-  \ch{W15V75Ti10} (cyan star).}
+  \includegraphics[width=\textwidth]{figures/fig3_design_path.pdf}
+  \caption{The design path. (a) The path in W-V composition space, with Ti and Re as
+  the balance, so that the origin corresponds to pure Ti\(+\)Re. Each cell of the
+  \(5\)~at.\% grid is colored by its material class if it is an admissible path layer
+  (Material~A, maroon; B, blue; AB, purple) and gray if any screen removes it. The
+  path (black line, one marker per layer) runs from the plasma-facing terminal
+  \ch{W90V5Re5} (yellow star) to the structural terminal \ch{W15V75Ti10} (cyan star).
+  (b) Composition of W, V, Re, and Ti in each layer, from the plasma-facing terminal
+  (layer~0) to the structural terminal (layer~16): a W-V gradient with Ti added at
+  layers~14 and~15, and Re removed at the final layer.}
   \label{fig:path-map}
-\end{figure}
+\end{figure*}
 
 The path divides the expansion change of the wall into sixteen small, same-signed
-steps (Fig.~\ref{fig:path-profiles}). The linear CTE rises at every step, from
+steps (Table~\ref{tab:path}). The linear CTE rises at every step, from
 \(5.03\) to \(9.28\times10^{-6}\)~K\(^{-1}\) at \(600^{\circ}\)C and from \(5.06\) to
 \(9.36\times10^{-6}\)~K\(^{-1}\) at \(650^{\circ}\)C, in nearly equal increments of
 \(0.18\)--\(0.28\times10^{-6}\)~K\(^{-1}\). The largest step is less than a
 twenty-fifth of the mismatch of about \(8\times10^{-6}\)~K\(^{-1}\) at a direct
 tungsten-steel joint~\cite{fgmWsteelCGS2022}. The solidus falls at every step, from
-\(3449\) to \(2262\)~K, most steeply (\(150\)--\(160\)~K per step) in the first two
+\(3449\) to \(2262\)~K, most steeply (\(135\)--\(160\)~K per step) in the first two
 tungsten-rich layers, so every layer melts at a temperature at least as high as the
 layers behind it, matching the temperature drop through the wall.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figures/fig4_cte_solidus_along_path.pdf}
-  \caption{Linear CTE at \(600\) and \(650^{\circ}\)C (left axis, vermilion and
-  orange) and solidus (right axis, blue) along the design path, from the plasma-facing
-  terminal (path index~0) to the structural terminal (path index~16). The CTE never
-  decreases, and the solidus never increases from one layer to the next.}
-  \label{fig:path-profiles}
-\end{figure}
 
 The other properties along the path follow the same two-material logic. The Pugh
 ratio, which was not constrained, rises from \(2.00\) to \(3.03\) without a single decrease, so
 ductility increases toward the load-bearing side, because every step removes
 tungsten or adds vanadium or titanium. The yield strength of every layer is at least
 \(300\)~MPa at \(600^{\circ}\)C and \(250\)~MPa at \(650^{\circ}\)C, with minima of \(307\)~MPa at \(600^{\circ}\)C and
-\(285\)~MPa at \(650^{\circ}\)C at the structural terminal and a maximum of \(824\)~MPa at
-\(600^{\circ}\)C for \ch{W55V35Ti5Re5}, where W and V are most mixed, so the graded
+\(285\)~MPa at \(650^{\circ}\)C at the structural terminal and a maximum of \(850\)~MPa at
+\(600^{\circ}\)C for \ch{W60V35Re5}, so the graded
 layers are stronger than either material they join. The path passes through the
-classes in order, eleven Material~A layers, two Material~AB layers, and four
-Material~B layers (Fig.~\ref{fig:path-map}). The composition and properties of every
-layer are listed in Table~\ref{tab:path}.
+classes in order, ten Material~A layers, three Material~AB layers, and four
+Material~B layers (Fig.~\ref{fig:path-map}). The composition, CTE, solidus,
+\(\delta_{T_m}\), and class of every layer are listed in Table~\ref{tab:path}.
 
 \begin{table*}[!t]
 \centering
 \caption{The design path: seventeen alloys connected by sixteen single
 \(5\)~at.\% exchanges, from the plasma-facing terminal (layer~0) to the structural
 terminal (layer~16). The linear CTE is non-decreasing at both temperatures and the solidus
-non-increasing at every step, and every layer has
-\(\sigma_y^{600} \ge 300\)~MPa and \(\sigma_y^{650} \ge 250\)~MPa; the Pugh ratio
-is reported, not constrained.}
+non-increasing at every step. \(\delta_{T_m}\) is the melting-temperature
+mismatch of \Cref{eq:dtm}; its sum over the layers is minimized among the paths of
+equal length. Every layer also meets the yield-strength requirement,
+\(\sigma_y^{600} \ge 300\)~MPa and \(\sigma_y^{650} \ge 250\)~MPa
+(\(307\)--\(850\)~MPa at \(600^{\circ}\)C along the path).}
 \label{tab:path}
-\begin{tabular}{cllcccccc}
+\begin{tabular}{cllccccc}
 \toprule
-Layer & Composition (at.\%) & Step & \(T_s\) (K) & \(\alpha_{600}\) & \(\alpha_{650}\) & \(B/G\) & \(\sigma_y^{600}\) / \(\sigma_y^{650}\) (MPa) & Class \\
- & & & & \multicolumn{2}{c}{(\(10^{-6}\)~K\(^{-1}\))} & & & \\
+Layer & Composition (at.\%) & Step & \(T_s\) (K) & \(\alpha_{600}\) & \(\alpha_{650}\) & \(\delta_{T_m}\) & Class \\
+ & & & & \multicolumn{2}{c}{(\(10^{-6}\)~K\(^{-1}\))} & & \\
 \midrule
-0  & W$_{90}$V$_{5}$Re$_{5}$         & --                  & 3449 & 5.03 & 5.06 & 2.00 & 310 / 294 & A \\
-1  & W$_{85}$V$_{10}$Re$_{5}$        & W\,$-5$, V\,$+5$    & 3292 & 5.31 & 5.34 & 2.05 & 505 / 483 & A \\
-2  & W$_{80}$V$_{10}$Ti$_{5}$Re$_{5}$ & W\,$-5$, Ti\,$+5$  & 3141 & 5.52 & 5.56 & 2.07 & 506 / 483 & A \\
-3  & W$_{75}$V$_{15}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 3052 & 5.80 & 5.84 & 2.12 & 639 / 612 & A \\
-4  & W$_{70}$V$_{20}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2972 & 6.08 & 6.12 & 2.18 & 732 / 702 & A \\
-5  & W$_{65}$V$_{25}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2898 & 6.36 & 6.41 & 2.24 & 791 / 758 & A \\
-6  & W$_{60}$V$_{30}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2831 & 6.64 & 6.69 & 2.30 & 820 / 786 & A \\
-7  & W$_{55}$V$_{35}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2769 & 6.92 & 6.97 & 2.36 & 824 / 789 & A \\
-8  & W$_{50}$V$_{40}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2711 & 7.20 & 7.26 & 2.43 & 804 / 769 & A \\
-9  & W$_{45}$V$_{45}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2656 & 7.48 & 7.54 & 2.50 & 765 / 730 & A \\
-10 & W$_{40}$V$_{50}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2603 & 7.76 & 7.83 & 2.57 & 709 / 675 & A \\
-11 & W$_{35}$V$_{55}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2553 & 8.04 & 8.11 & 2.65 & 638 / 606 & AB \\
-12 & W$_{30}$V$_{60}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2503 & 8.32 & 8.39 & 2.73 & 557 / 526 & AB \\
-13 & W$_{25}$V$_{65}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2455 & 8.60 & 8.68 & 2.82 & 467 / 439 & B \\
-14 & W$_{20}$V$_{70}$Ti$_{5}$Re$_{5}$ & W\,$-5$, V\,$+5$   & 2406 & 8.89 & 8.96 & 2.91 & 373 / 349 & B \\
-15 & W$_{15}$V$_{70}$Ti$_{10}$Re$_{5}$ & W\,$-5$, Ti\,$+5$ & 2334 & 9.09 & 9.17 & 2.96 & 342 / 319 & B \\
-16 & W$_{15}$V$_{75}$Ti$_{10}$        & Re\,$-5$, V\,$+5$  & 2262 & 9.28 & 9.36 & 3.03 & 307 / 285 & B \\
+0  & W$_{90}$V$_{5}$Re$_{5}$          & --                  & 3449 & 5.03 & 5.06 & 0.092 & A \\
+1  & W$_{85}$V$_{10}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 3292 & 5.31 & 5.34 & 0.128 & A \\
+2  & W$_{80}$V$_{15}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 3157 & 5.59 & 5.63 & 0.155 & A \\
+3  & W$_{75}$V$_{20}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 3045 & 5.87 & 5.91 & 0.178 & A \\
+4  & W$_{70}$V$_{25}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2951 & 6.15 & 6.19 & 0.197 & A \\
+5  & W$_{65}$V$_{30}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2871 & 6.44 & 6.48 & 0.213 & A \\
+6  & W$_{60}$V$_{35}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2802 & 6.72 & 6.76 & 0.226 & A \\
+7  & W$_{55}$V$_{40}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2741 & 7.00 & 7.04 & 0.238 & A \\
+8  & W$_{50}$V$_{45}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2686 & 7.28 & 7.33 & 0.248 & A \\
+9  & W$_{45}$V$_{50}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2635 & 7.56 & 7.61 & 0.255 & A \\
+10 & W$_{40}$V$_{55}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2588 & 7.84 & 7.90 & 0.260 & AB \\
+11 & W$_{35}$V$_{60}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2543 & 8.12 & 8.18 & 0.262 & AB \\
+12 & W$_{30}$V$_{65}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2500 & 8.40 & 8.46 & 0.262 & AB \\
+13 & W$_{25}$V$_{70}$Re$_{5}$         & W\,$-5$, V\,$+5$    & 2459 & 8.68 & 8.75 & 0.258 & B \\
+14 & W$_{20}$V$_{70}$Ti$_{5}$Re$_{5}$ & W\,$-5$, Ti\,$+5$   & 2406 & 8.89 & 8.96 & 0.254 & B \\
+15 & W$_{15}$V$_{70}$Ti$_{10}$Re$_{5}$ & W\,$-5$, Ti\,$+5$   & 2334 & 9.09 & 9.17 & 0.245 & B \\
+16 & W$_{15}$V$_{75}$Ti$_{10}$        & Re\,$-5$, V\,$+5$   & 2262 & 9.28 & 9.36 & 0.233 & B \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The path is also simple to build (Fig.~\ref{fig:path-composition}). Although it was
+The path is also simple to build (Fig.~\ref{fig:path-map}b). Although it was
 planned in an eleven-element space, it uses only W, V, Ti, and Re: tungsten falls
-from \(90\) to \(15\)~at.\% as vanadium rises from \(5\) to \(75\)~at.\%, titanium
-enters at \(5\)~at.\% in the second step and rises to \(10\)~at.\% near the
-structural end, and rhenium stays at \(5\)~at.\% until the final step. The gradient
-can thus be deposited mainly by varying the W and V feeds, with the Ti and Re
-additions changed only three times. Iron is absent from every layer, so the
+from \(90\) to \(15\)~at.\% as vanadium rises from \(5\) to \(75\)~at.\%, rhenium
+stays at \(5\)~at.\% until the final step, and titanium enters only near the
+structural end, at \(5\)~at.\% in layer~14 and \(10\)~at.\% in layer~15. Layers~0--13
+are therefore W--V--Re alloys. This ordering follows from the tie-break: rhenium,
+whose melting point (\(3459\)~K) is close to that of tungsten (\(3695\)~K), adds
+little mismatch, whereas adding \(5\)~at.\% titanium (\(1941\)~K) raises
+\(\delta_{T_m}\) in the tungsten-rich layers but slightly lowers it in the
+vanadium-rich layers, where the mean melting temperature is lower. The first
+thirteen steps can thus be deposited by varying only the W and V feeds, with the Ti
+and Re additions changed only three times. Iron is absent from every layer, so the
 tungsten--iron intermetallics that limit conventional tungsten-to-steel gradients
 cannot form anywhere along the wall.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figures/fig5_composition_profile.pdf}
-  \caption{Composition of W, V, Ti, and Re along the design path, from the
-  plasma-facing terminal (path index~0) to the structural terminal (path
-  index~16). Each step exchanges \(5\)~at.\% of one element for another: a W--V
-  gradient with Ti added at layers~2 and~15, and Re removed at the final layer.}
-  \label{fig:path-composition}
-\end{figure}
-
 Together, these results show that the two materials of the first wall can be joined
 by a single-phase, reduced-activation gradient in which every requirement holds
-layer by layer. Two limitations apply. First, the properties are model estimates,
-the yield strength from the Maresca--Curtin model, the Pugh ratio from a rule of
-mixtures, and the solidus and CTE from CALPHAD; they are suited to ranking
-compositions and setting the direction of the gradient, but the values along the
-path, in particular for the vanadium-rich layers, should be confirmed by measurement
-on the terminal alloys and selected intermediate layers before the gradient is
-built. Second, the path ensures that the CTE changes in one direction only, but the
-thermal stresses in the graded wall were not computed; such an analysis requires
-the layer thicknesses and the through-wall temperature field and is beyond the
-scope of this work, as it would not change the path design method.
+layer by layer.
