@@ -2,7 +2,7 @@
 \label{sec:methods}
 \subsection{Activation Screening by Linear Programming}
 \label{sec:feasible-space}
-The reduced-activation feasible space, defined here as the set of alloy compositions that satisfy the prescribed activation constraints, is identified over the eleven-element
+The reduced-activation feasible space, the set of compositions that satisfy the activation limits, is identified over the eleven-element
 \ch{Cr-Fe-Hf-Mo-Nb-Re-Ta-Ti-V-W-Zr} system, sampled on a \(5\)~at.\% grid,
 using the \emph{FLARE} framework~\cite{Marquez2026FLARE} and linear programming. This reduced-order model estimates the neutronic response of an alloy, including neutron activation, gas generation, displacement damage, decay heat, and contact dose rate.
 
@@ -26,7 +26,7 @@ S6 & D-T ITER \\ \bottomrule
 \end{tabular}
 \end{table}
 
-The activation limits are set relative to two incumbent reference materials joined at the first wall in current concepts such as the European DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference plasma-facing armor~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the reference structural steel, a reduced-activation ferritic-martensitic steel whose composition was itself chosen to limit long-term activation~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}. A reference is satisfied when each of the five responses is at most \(f\) times its value for that reference, and a composition is kept when it satisfies W, EUROFER97, or both; of the two, W imposes the tighter limits. Normalizing neutronic responses to reference materials in this way is common in scoping studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}, and the factor \(f=10\) is a design choice: an order-of-magnitude band that admits compositions whose neutronic responses are comparable to those of materials already accepted for the first wall, without implying that any specific regulatory limit is met~\cite{rocco1991criteria}.
+The activation limits are set relative to two incumbent reference materials joined at the first wall in current concepts such as the European DEMO~\cite{heuer2018eurofer,gilbert2017waste}. Tungsten is the reference plasma-facing armor~\cite{rieth2013tungsten,linke2019pfc}, and EUROFER97 is the reference structural steel~\cite{ehrlich1994reduced,gaganidze2018development,knaster2016materials}. A reference is satisfied when each of the five responses is at most \(f\) times its value for that reference, and a composition is kept when it satisfies W, EUROFER97, or both; of the two, W imposes the tighter limits. Normalizing neutronic responses to reference materials in this way is common in scoping studies of fusion materials~\cite{gilbert2017automated,gilbert2017waste}, and the factor \(f=10\) is a design choice: an order-of-magnitude band that admits compositions whose neutronic responses are comparable to those of materials already accepted for the first wall, without implying that any specific regulatory limit is met~\cite{rocco1991criteria}.
 
 The conventional way to apply these baselines, exhaustive enumeration, is to
 generate every grid composition, evaluate its responses, and discard those outside
@@ -47,8 +47,7 @@ reference, the criterion \(\sum_i w_i A_{ri}\le f\,b_r\) becomes linear in
 \sum_{i=1}^{N} A_{\mathrm{DPA},i}\,x_i\le f\,b_{\mathrm{DPA}}.
 \label{eq:rows}
 \end{equation}
-The boundary of each criterion is therefore a flat surface in composition space
-that divides it into an allowed and a disallowed side. Stacking the criteria of
+Stacking the criteria of
 \Cref{eq:rows}, together with the bounds \(0 \le x_i \le 1\), gives a single linear
 system \(\mathbf{G}\mathbf{x} \le \mathbf{h}\), and the compositions satisfying
 every limit are exactly those inside the convex polytope~\cite{boyd2004convex}
@@ -145,9 +144,7 @@ Phase stability, melting behavior, and thermophysical properties were obtained w
 the CALPHAD method~\cite{li2023calphad,conway2022thermodynamic}. Calculations were performed
 with Thermo-Calc~\cite{andersson2002thermocalc} through its TC-Python API and the
 TCHEA6 database, which is assessed for high-entropy and refractory
-multi-principal-element systems. Equilibrium phase fractions, including the BCC
-solid solution and competing intermetallic phases such as sigma, Laves, mu, and chi,
-were computed at \(500\), \(600\), and \(650^{\circ}\mathrm{C}\). The solidus
+multi-principal-element systems. Equilibrium phase fractions were computed at \(500\), \(600\), and \(650^{\circ}\mathrm{C}\). The solidus
 temperature \(T_s\) was obtained with the Liquidus and Solidus Temperature property
 model, and the thermal conductivity \(\kappa\) at \(25^{\circ}\mathrm{C}\) and the
 linear coefficient of thermal expansion (CTE) \(\alpha\) at \(600\) and
@@ -157,7 +154,7 @@ model.
 \subsection{Gradient Path Design}
 \label{sec:joinable}
 
-\textbf{Design region.} The activation-feasible compositions were first screened for nearly single-phase BCC stability and heat removal: a composition was retained only if its equilibrium BCC phase fraction was at least 0.98 at 500, 600, and 650~$^\circ$C and its thermal conductivity at 25~$^\circ$C exceeded 16~W\,m$^{-1}$\,K$^{-1}$. A predominantly disordered BCC solid solution is required because sigma, mu, Laves, and ordered phases are hard intermetallics that embrittle
+\textbf{Design region.} The activation-feasible compositions were first screened for nearly single-phase BCC stability and heat removal: a composition was retained only if its equilibrium BCC phase fraction was at least 0.98 at 500, 600, and 650~$^\circ$C and its thermal conductivity at 25~$^\circ$C exceeded 16~W\,m$^{-1}$\,K$^{-1}$. A predominantly disordered BCC solid solution is required because sigma, Laves, mu, chi, and ordered phases are hard intermetallics that embrittle
 refractory alloys, and single-phase stability is the standard first filter in
 high-throughput refractory alloy
 design~\cite{senkov2015accelerated,senkov2018review,vela2023highthroughput}. The
@@ -293,9 +290,9 @@ gradient~\cite{hanagan2025sfe}. The constraints are imposed on the graph itself:
 each undirected edge is expanded into its two directed steps, and a step is kept
 only if both compositions belong to \(Z_{\mathrm{free}}\) and the CTE does not
 decrease and the solidus does not increase across it. The problem is then solved by
-Dijkstra's algorithm~\cite{dijkstra1959note}. Because every
-property is computed once and stored with the graph, the search returns the exact
-optimum rather than an approximation, in contrast to the sampling-based RRT* planners
+Dijkstra's algorithm~\cite{dijkstra1959note}. Because the graph is
+finite and every property is stored with it, the search returns the exact optimum
+rather than an approximation, in contrast to the sampling-based RRT* planners
 with which the cost has been applied previously~\cite{kirk2018gradient,kirk2021monotonic,hanagan2025sfe}, and requires no choice of
 the weight \(w\). Many paths, however, share the minimum length and are equally
 optimal under \Cref{eq:cost}. Among them, the path with the lowest summed
