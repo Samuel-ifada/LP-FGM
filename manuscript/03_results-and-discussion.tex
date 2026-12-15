@@ -10,7 +10,7 @@ compositions as points and the projected vertex hull outlined.}
 
 \begin{table*}[!t]
 \centering
-\caption{The design path: seventeen alloys connected by sixteen single 5~at.\% exchanges, from the plasma-facing terminal (layer 0) to the structural terminal (layer 16). The linear CTE is non-decreasing at both temperatures, and the solidus is non-increasing at every step. Every layer meets the yield-strength requirement, \(\sigma_y^{600}\ge300\)~MPa and \(\sigma_y^{650}\ge250\)~MPa. The Pugh ratio is reported, not constrained. \(\delta_{T_m}\) is the melting-temperature mismatch of Equation~(6); its sum over the layers is minimized among the paths of equal length.}
+\caption{The design path: seventeen alloys connected by sixteen single 5~at.\% exchanges, from the plasma-facing terminal (layer 0) to the structural terminal (layer 16). The linear CTE is non-decreasing at both temperatures, and the solidus is non-increasing at every step. Every layer meets the yield-strength requirement, \(\sigma_y^{600}\ge300\)~MPa and \(\sigma_y^{650}\ge250\)~MPa. The Pugh ratio is reported, not constrained. \(\delta_{T_m}\) is the melting-temperature mismatch of \Cref{eq:dtm}; its sum over the layers is minimized among the paths of equal length.}
 \label{tab:path}
 \begin{tabular}{rllrcccccc}
 \toprule
@@ -210,6 +210,19 @@ cost of \Cref{eq:cost} as the edge weight and no hard monotonicity constraints,
 Dijkstra's algorithm returns the same path with zero penalty, so imposing the
 constraints and minimizing the cost function give the same design.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig3_design_path_map.pdf}
+  \caption{The design path in W-V composition space, with the remaining path
+  elements (Ti and Re) as the balance, so that the origin corresponds to pure
+  Ti\(+\)Re. Each cell of the \(5\)~at.\% grid is colored by its material class if
+  it is an admissible path layer (Material~A, maroon; B, blue; AB, purple) and gray
+  if any screen removes it. The path (black line, one marker per layer) runs from the
+  plasma-facing terminal \ch{W90V5Re5} (yellow star) to the structural terminal
+  \ch{W15V75Ti10} (cyan star).}
+  \label{fig:path-map}
+\end{figure}
+
 The path divides the expansion change of the wall into sixteen small, same-signed
 steps (Table~\ref{tab:path}). The linear CTE rises at every step, from
 \(5.03\) to \(9.28\times10^{-6}\)~K\(^{-1}\) at \(600^{\circ}\)C and from \(5.06\) to
@@ -231,7 +244,7 @@ Material~B layers (Fig.~\ref{fig:path-map}).
 
 
 
-The path is also simple to build (Fig.~\ref{fig:path-map}b). Although it was
+The path is also simple to build (Fig.~\ref{fig:path-composition}). Although it was
 planned in an eleven-element space, it uses only W, V, Ti, and Re: tungsten falls
 from \(90\) to \(15\)~at.\% as vanadium rises from \(5\) to \(75\)~at.\%, rhenium
 stays at \(5\)~at.\% until the final step, and titanium enters only near the
@@ -245,6 +258,16 @@ thirteen steps can thus be deposited by varying only the W and V feeds, with the
 and Re additions changed only three times. Iron is absent from every layer, so the
 tungsten--iron intermetallics that limit conventional tungsten-to-steel gradients
 cannot form anywhere along the wall.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig4_composition_profile.pdf}
+  \caption{Composition of W, V, Ti, and Re along the design path, from the
+  plasma-facing terminal (layer~0) to the structural terminal (layer~16). Each step
+  exchanges \(5\)~at.\% of one element for another: a W-V gradient with Ti added at
+  layers~14 and~15, and Re removed at the final layer.}
+  \label{fig:path-composition}
+\end{figure}
 
 Together, these results show that the two materials of the first wall can be joined
 by a single-phase, reduced-activation gradient in which every requirement holds
